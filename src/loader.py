@@ -7,8 +7,12 @@ obrigatório de metadados, intenções fixas e intenções dinâmicas.
 
 import json
 from pathlib import Path
+from string import Formatter
 from typing import Any, Dict, List
 
+
+# Campos que podem aparecer em 'template_resposta' (str.format)
+PLACEHOLDERS_PERMITIDOS = {"entidade", "valor"}
 
 CAMPOS_OBRIGATORIOS_BASE = [
     "nome_bot",
@@ -76,6 +80,18 @@ def _validar_estrutura_base(dados: Any, caminho: Path) -> None:
         raise ValueError(
             f"O campo 'limiar_confianca' deve ser um número decimal entre 0.0 e 1.0. Valor recebido: {limiar}"
         )
+
+    # Validação do campo opcional 'margem_minima'
+    if "margem_minima" in dados:
+        margem = dados["margem_minima"]
+        if (
+            isinstance(margem, bool)
+            or not isinstance(margem, (int, float))
+            or not (0.0 <= margem <= 1.0)
+        ):
+            raise ValueError(
+                f"O campo opcional 'margem_minima' deve ser um número entre 0.0 e 1.0. Valor recebido: {margem}"
+            )
 
     # Validação do nome do bot, saudação e fallback
     for campo_texto in ["nome_bot", "saudacao_inicial", "fallback"]:
@@ -158,6 +174,28 @@ def _validar_estrutura_base(dados: Any, caminho: Path) -> None:
             if not isinstance(template, str) or not template.strip():
                 raise ValueError(
                     f"A intenção dinâmica '{tag}' deve conter uma string 'template_resposta' não vazia."
+                )
+
+            # O template só pode usar {entidade} e {valor}; qualquer outro campo quebraria em tempo de execução
+            try:
+                campos = {
+                    nome for _, nome, _, _ in Formatter().parse(template) if nome is not None
+                }
+            except ValueError as err:
+                raise ValueError(
+                    f"O 'template_resposta' da intenção '{tag}' é inválido: {err}"
+                ) from err
+            invalidos = campos - PLACEHOLDERS_PERMITIDOS
+            if invalidos:
+                raise ValueError(
+                    f"O 'template_resposta' da intenção '{tag}' usa campos inválidos: {sorted(invalidos)}. "
+                    f"Use apenas {{entidade}} e/ou {{valor}}."
+                )
+
+            exige = intencao.get("exige_todos_termos", False)
+            if not isinstance(exige, bool):
+                raise ValueError(
+                    f"O campo opcional 'exige_todos_termos' da intenção '{tag}' deve ser true ou false."
                 )
 
             erro_entidade = intencao.get("erro_entidade")

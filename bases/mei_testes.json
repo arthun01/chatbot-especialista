@@ -1,0 +1,723 @@
+{
+  "descricao": "Perguntas de teste da base MEI, escritas à parte dos exemplos de treino.",
+  "testes": [
+    {
+      "pergunta": "e ai tudo certo",
+      "intencao": "saudacao"
+    },
+    {
+      "pergunta": "boa tarde mei bot",
+      "intencao": "saudacao"
+    },
+    {
+      "pergunta": "ola pessoal",
+      "intencao": "saudacao"
+    },
+    {
+      "pergunta": "oi tudo bem com voce",
+      "intencao": "saudacao"
+    },
+    {
+      "pergunta": "ate a proxima vez",
+      "intencao": "despedida"
+    },
+    {
+      "pergunta": "valeu ate logo",
+      "intencao": "despedida"
+    },
+    {
+      "pergunta": "preciso ir tchau tchau",
+      "intencao": "despedida"
+    },
+    {
+      "pergunta": "encerro por aqui",
+      "intencao": "despedida"
+    },
+    {
+      "pergunta": "muito obrigado pela explicacao",
+      "intencao": "agradecimento"
+    },
+    {
+      "pergunta": "obrigadao ajudou demais",
+      "intencao": "agradecimento"
+    },
+    {
+      "pergunta": "valeu mesmo",
+      "intencao": "agradecimento"
+    },
+    {
+      "pergunta": "agradeco a resposta",
+      "intencao": "agradecimento"
+    },
+    {
+      "pergunta": "quais assuntos voce sabe responder",
+      "intencao": "ajuda_bot"
+    },
+    {
+      "pergunta": "o que da pra perguntar aqui",
+      "intencao": "ajuda_bot"
+    },
+    {
+      "pergunta": "voce responde sobre o que",
+      "intencao": "ajuda_bot"
+    },
+    {
+      "pergunta": "me explique o que e o microempreendedor individual",
+      "intencao": "o_que_e_mei"
+    },
+    {
+      "pergunta": "o que e essa tal de mei",
+      "intencao": "o_que_e_mei"
+    },
+    {
+      "pergunta": "pra que serve ser mei",
+      "intencao": "o_que_e_mei"
+    },
+    {
+      "pergunta": "significado da sigla mei",
+      "intencao": "o_que_e_mei"
+    },
+    {
+      "pergunta": "quais as exigencias para virar microempreendedor individual",
+      "intencao": "quem_pode_ser_mei"
+    },
+    {
+      "pergunta": "quem pode se cadastrar como mei",
+      "intencao": "quem_pode_ser_mei"
+    },
+    {
+      "pergunta": "tem alguma regra para ser mei",
+      "intencao": "quem_pode_ser_mei"
+    },
+    {
+      "pergunta": "o que preciso cumprir para ser mei",
+      "intencao": "quem_pode_ser_mei"
+    },
+    {
+      "pergunta": "mei pode ter um socio",
+      "intencao": "socio_filial_outra_empresa",
+      "resposta_contem": "não"
+    },
+    {
+      "pergunta": "posso dividir meu mei com outra pessoa",
+      "intencao": "socio_filial_outra_empresa",
+      "resposta_contem": "não"
+    },
+    {
+      "pergunta": "mei pode abrir uma filial em outra cidade",
+      "intencao": "socio_filial_outra_empresa",
+      "resposta_contem": "não"
+    },
+    {
+      "pergunta": "posso ser dono de duas empresas sendo mei",
+      "intencao": "socio_filial_outra_empresa",
+      "resposta_contem": "não"
+    },
+    {
+      "pergunta": "como faco para abrir um mei",
+      "intencao": "como_abrir_mei"
+    },
+    {
+      "pergunta": "qual o passo a passo para me formalizar",
+      "intencao": "como_abrir_mei"
+    },
+    {
+      "pergunta": "quanto se paga para abrir o mei",
+      "intencao": "como_abrir_mei"
+    },
+    {
+      "pergunta": "onde abro meu cnpj de mei",
+      "intencao": "como_abrir_mei"
+    },
+    {
+      "pergunta": "qual o limite de faturamento anual do mei",
+      "intencao": "limite_faturamento",
+      "resposta_contem": "81.000"
+    },
+    {
+      "pergunta": "ate quanto o mei pode vender no ano",
+      "intencao": "limite_faturamento",
+      "resposta_contem": "81.000"
+    },
+    {
+      "pergunta": "qual o teto anual do microempreendedor",
+      "intencao": "limite_faturamento",
+      "resposta_contem": "81.000"
+    },
+    {
+      "pergunta": "quanto paga um mei que presta servicos por mes",
+      "intencao": "valor_das",
+      "resposta_contem": "86,05"
+    },
+    {
+      "pergunta": "qual o das do mei de comercio",
+      "intencao": "valor_das",
+      "resposta_contem": "82,05"
+    },
+    {
+      "pergunta": "valor do das de uma industria",
+      "intencao": "valor_das",
+      "resposta_contem": "82,05"
+    },
+    {
+      "pergunta": "valor da guia para quem trabalha com comercio e servicos",
+      "intencao": "valor_das",
+      "resposta_contem": "87,05"
+    },
+    {
+      "pergunta": "quanto e o das do mei caminhoneiro",
+      "intencao": "caminhoneiro",
+      "resposta_contem": "195,52"
+    },
+    {
+      "pergunta": "qual o valor mensal da contribuicao do mei",
+      "intencao": "valor_das",
+      "resposta_contem": "82,05"
+    },
+    {
+      "pergunta": "que dia vence a guia do mei",
+      "intencao": "vencimento_pagamento_das"
+    },
+    {
+      "pergunta": "como faco para pagar o das",
+      "intencao": "vencimento_pagamento_das"
+    },
+    {
+      "pergunta": "onde emito o boleto do mei",
+      "intencao": "vencimento_pagamento_das"
+    },
+    {
+      "pergunta": "qual a data limite para pagar o mei",
+      "intencao": "vencimento_pagamento_das"
+    },
+    {
+      "pergunta": "esqueci de pagar o mei esse mes e agora",
+      "intencao": "atraso_das"
+    },
+    {
+      "pergunta": "o que acontece quando o mei fica sem pagar o das",
+      "intencao": "atraso_das"
+    },
+    {
+      "pergunta": "tenho varios das em atraso",
+      "intencao": "atraso_das"
+    },
+    {
+      "pergunta": "como parcelo as dividas do meu mei",
+      "intencao": "parcelamento_divida"
+    },
+    {
+      "pergunta": "da pra dividir em parcelas o das atrasado",
+      "intencao": "parcelamento_divida"
+    },
+    {
+      "pergunta": "qual o valor minimo da parcela do mei",
+      "intencao": "parcelamento_divida"
+    },
+    {
+      "pergunta": "o mei vai ter as dividas perdoadas",
+      "intencao": "perdao_dividas",
+      "resposta_contem": "238"
+    },
+    {
+      "pergunta": "como funciona a remissao de divida do mei",
+      "intencao": "perdao_dividas",
+      "resposta_contem": "238"
+    },
+    {
+      "pergunta": "quando comeca o perdao das dividas do mei",
+      "intencao": "perdao_dividas",
+      "resposta_contem": "238"
+    },
+    {
+      "pergunta": "quando devo entregar a declaracao anual do mei",
+      "intencao": "dasn_simei",
+      "resposta_contem": "31 de maio"
+    },
+    {
+      "pergunta": "qual a data da dasn",
+      "intencao": "dasn_simei",
+      "resposta_contem": "31 de maio"
+    },
+    {
+      "pergunta": "mei sem faturamento precisa declarar",
+      "intencao": "dasn_simei",
+      "resposta_contem": "31 de maio"
+    },
+    {
+      "pergunta": "o mei tem direito a aposentadoria",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "62 anos"
+    },
+    {
+      "pergunta": "mei pode se aposentar por idade",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "62 anos"
+    },
+    {
+      "pergunta": "a mei gravida recebe salario maternidade",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "120 dias"
+    },
+    {
+      "pergunta": "mei tem direito a licenca maternidade",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "120 dias"
+    },
+    {
+      "pergunta": "como funciona o auxilio doenca para mei",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "12 contribuições"
+    },
+    {
+      "pergunta": "mei doente tem direito a afastamento remunerado",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "12 contribuições"
+    },
+    {
+      "pergunta": "mei recebe pensao por morte",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "carência"
+    },
+    {
+      "pergunta": "a familia do mei tem direito a pensao",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "carência"
+    },
+    {
+      "pergunta": "quais beneficios o mei tem direito",
+      "intencao": "beneficios_inss",
+      "resposta_contem": "pensão por morte"
+    },
+    {
+      "pergunta": "posso registrar um empregado no meu mei",
+      "intencao": "contratar_funcionario",
+      "resposta_contem": "11%"
+    },
+    {
+      "pergunta": "quantos empregados o mei pode ter",
+      "intencao": "contratar_funcionario",
+      "resposta_contem": "11%"
+    },
+    {
+      "pergunta": "o mei pode ter estagiario",
+      "intencao": "contratar_funcionario",
+      "resposta_contem": "11%"
+    },
+    {
+      "pergunta": "quando preciso emitir nota fiscal no mei",
+      "intencao": "nota_fiscal",
+      "resposta_contem": "NFS-e"
+    },
+    {
+      "pergunta": "mei e obrigado a emitir nota para empresa",
+      "intencao": "nota_fiscal",
+      "resposta_contem": "NFS-e"
+    },
+    {
+      "pergunta": "como emitir nota de servico como mei",
+      "intencao": "nota_fiscal",
+      "resposta_contem": "NFS-e"
+    },
+    {
+      "pergunta": "onde vejo a lista de ocupacoes que o mei pode exercer",
+      "intencao": "atividades_permitidas",
+      "resposta_contem": "Anexo XI"
+    },
+    {
+      "pergunta": "quais profissoes sao permitidas no mei",
+      "intencao": "atividades_permitidas",
+      "resposta_contem": "Anexo XI"
+    },
+    {
+      "pergunta": "como verifico se minha atividade pode ser mei",
+      "intencao": "atividades_permitidas",
+      "resposta_contem": "Anexo XI"
+    },
+    {
+      "pergunta": "posso ser mei trabalhando como cabeleireiro",
+      "intencao": "ocupacao_mei",
+      "resposta_contem": "Sim"
+    },
+    {
+      "pergunta": "um eletricista pode abrir mei",
+      "intencao": "ocupacao_mei",
+      "resposta_contem": "Sim"
+    },
+    {
+      "pergunta": "pedreiro pode ser mei",
+      "intencao": "ocupacao_mei",
+      "resposta_contem": "Sim"
+    },
+    {
+      "pergunta": "motorista de aplicativo pode ser mei",
+      "intencao": "ocupacao_mei",
+      "resposta_contem": "Sim"
+    },
+    {
+      "pergunta": "um advogado pode ser mei",
+      "intencao": "ocupacao_mei",
+      "resposta_contem": "Não"
+    },
+    {
+      "pergunta": "medico pode ser mei",
+      "intencao": "ocupacao_mei",
+      "resposta_contem": "Não"
+    },
+    {
+      "pergunta": "programador pode virar mei",
+      "intencao": "ocupacao_mei",
+      "resposta_contem": "Não"
+    },
+    {
+      "pergunta": "dentista pode abrir mei",
+      "intencao": "ocupacao_mei",
+      "resposta_contem": "Não"
+    },
+    {
+      "pergunta": "servidor publico federal pode ser mei",
+      "intencao": "situacao_pessoal",
+      "resposta_contem": "não pode"
+    },
+    {
+      "pergunta": "quem trabalha de carteira assinada pode abrir mei",
+      "intencao": "situacao_pessoal"
+    },
+    {
+      "pergunta": "aposentado pode abrir mei",
+      "intencao": "situacao_pessoal"
+    },
+    {
+      "pergunta": "posso abrir mei recebendo bolsa familia",
+      "intencao": "situacao_pessoal"
+    },
+    {
+      "pergunta": "menor de idade pode abrir mei",
+      "intencao": "situacao_pessoal",
+      "resposta_contem": "16 anos"
+    },
+    {
+      "pergunta": "o que acontece se eu faturar mais que o limite do mei",
+      "intencao": "desenquadramento",
+      "resposta_contem": "97.200"
+    },
+    {
+      "pergunta": "passei do teto do mei e agora",
+      "intencao": "desenquadramento",
+      "resposta_contem": "97.200"
+    },
+    {
+      "pergunta": "como sair do mei e virar me por excesso de faturamento",
+      "intencao": "desenquadramento",
+      "resposta_contem": "97.200"
+    },
+    {
+      "pergunta": "como encerro meu mei",
+      "intencao": "baixa_mei"
+    },
+    {
+      "pergunta": "quero dar baixa no meu cnpj de mei",
+      "intencao": "baixa_mei"
+    },
+    {
+      "pergunta": "posso reabrir o mesmo cnpj depois de fechar o mei",
+      "intencao": "baixa_mei"
+    },
+    {
+      "pergunta": "como mudo o endereco do meu mei",
+      "intencao": "alterar_dados"
+    },
+    {
+      "pergunta": "quero incluir outra atividade no meu mei",
+      "intencao": "alterar_dados"
+    },
+    {
+      "pergunta": "posso vender meu mei para outra pessoa",
+      "intencao": "alterar_dados"
+    },
+    {
+      "pergunta": "onde emito o certificado do mei",
+      "intencao": "ccmei",
+      "resposta_contem": "CCMEI"
+    },
+    {
+      "pergunta": "perdi o comprovante de mei como pego outro",
+      "intencao": "ccmei",
+      "resposta_contem": "CCMEI"
+    },
+    {
+      "pergunta": "o que e o certificado ccmei",
+      "intencao": "ccmei",
+      "resposta_contem": "CCMEI"
+    },
+    {
+      "pergunta": "o mei precisa de alvara de funcionamento",
+      "intencao": "alvara_licenca"
+    },
+    {
+      "pergunta": "posso abrir mei no endereco da minha casa",
+      "intencao": "alvara_licenca"
+    },
+    {
+      "pergunta": "preciso consultar a prefeitura antes de abrir o mei",
+      "intencao": "alvara_licenca"
+    },
+    {
+      "pergunta": "o mei precisa declarar o imposto de renda",
+      "intencao": "imposto_renda",
+      "resposta_contem": "32%"
+    },
+    {
+      "pergunta": "como funciona a parte isenta do mei no irpf",
+      "intencao": "imposto_renda",
+      "resposta_contem": "32%"
+    },
+    {
+      "pergunta": "o das paga o imposto de renda do mei",
+      "intencao": "imposto_renda",
+      "resposta_contem": "32%"
+    },
+    {
+      "pergunta": "qual o limite do mei caminhoneiro",
+      "intencao": "caminhoneiro",
+      "resposta_contem": "251.600"
+    },
+    {
+      "pergunta": "como funciona o mei para caminhoneiro autonomo",
+      "intencao": "caminhoneiro",
+      "resposta_contem": "251.600"
+    },
+    {
+      "pergunta": "vale a pena abrir um mei",
+      "intencao": "vantagens_mei"
+    },
+    {
+      "pergunta": "quais as vantagens de se formalizar como mei",
+      "intencao": "vantagens_mei"
+    },
+    {
+      "pergunta": "o mei tem desvantagens",
+      "intencao": "vantagens_mei"
+    },
+    {
+      "pergunta": "o que o mei tem que fazer todo mes",
+      "intencao": "obrigacoes_mei"
+    },
+    {
+      "pergunta": "o mei precisa registrar as vendas",
+      "intencao": "obrigacoes_mei"
+    },
+    {
+      "pergunta": "mei tem que ter contador",
+      "intencao": "obrigacoes_mei"
+    },
+    {
+      "pergunta": "o que muda para o mei em 2027",
+      "intencao": "mudancas_2027",
+      "resposta_contem": "140.000"
+    },
+    {
+      "pergunta": "novidades da lei complementar 238",
+      "intencao": "mudancas_2027",
+      "resposta_contem": "140.000"
+    },
+    {
+      "pergunta": "quais mudancas o mei vai ter com a nova lei",
+      "intencao": "mudancas_2027",
+      "resposta_contem": "140.000"
+    },
+    {
+      "pergunta": "mei consegue emprestimo no banco",
+      "intencao": "credito"
+    },
+    {
+      "pergunta": "como conseguir credito para o meu mei",
+      "intencao": "credito"
+    },
+    {
+      "pergunta": "posso ter maquininha de cartao no mei",
+      "intencao": "credito"
+    },
+    {
+      "pergunta": "onde posso falar com alguem sobre o mei",
+      "intencao": "onde_tirar_duvidas"
+    },
+    {
+      "pergunta": "qual o telefone da receita federal",
+      "intencao": "onde_tirar_duvidas"
+    },
+    {
+      "pergunta": "tem algum curso gratuito para mei",
+      "intencao": "onde_tirar_duvidas"
+    },
+    {
+      "pergunta": "chegou um boleto de associacao no meu email sera que devo pagar",
+      "intencao": "cobranca_indevida"
+    },
+    {
+      "pergunta": "o mei e obrigado a pagar sindicato",
+      "intencao": "cobranca_indevida"
+    },
+    {
+      "pergunta": "recebi um boleto estranho para regularizar meu mei",
+      "intencao": "cobranca_indevida"
+    },
+    {
+      "pergunta": "alguem abriu um mei no meu cpf",
+      "intencao": "fraude_cnpj"
+    },
+    {
+      "pergunta": "meu cpf foi usado para abrir cnpj mei",
+      "intencao": "fraude_cnpj"
+    },
+    {
+      "pergunta": "paguei o das em dobro como recupero",
+      "intencao": "restituicao_das",
+      "resposta_contem": "5 anos"
+    },
+    {
+      "pergunta": "como peco o dinheiro de volta do das pago duas vezes",
+      "intencao": "restituicao_das",
+      "resposta_contem": "5 anos"
+    },
+    {
+      "pergunta": "quantas atividades posso ter no mei",
+      "intencao": "cnae",
+      "resposta_contem": "15"
+    },
+    {
+      "pergunta": "o que e esse codigo cnae",
+      "intencao": "cnae",
+      "resposta_contem": "15"
+    },
+    {
+      "pergunta": "mei pode ter varias ocupacoes ao mesmo tempo",
+      "intencao": "cnae",
+      "resposta_contem": "15"
+    },
+    {
+      "pergunta": "qual a diferenca entre mei e me",
+      "intencao": "mei_vs_me"
+    },
+    {
+      "pergunta": "quando preciso virar microempresa",
+      "intencao": "mei_vs_me"
+    },
+    {
+      "pergunta": "mei ou microempresa o que compensa",
+      "intencao": "mei_vs_me"
+    },
+    {
+      "pergunta": "qual o clima hoje em salvador",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "quem foi o campeao da copa de 2002",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "me recomende um livro",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como fazer brigadeiro",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como abrir uma sociedade limitada",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "qual o melhor investimento para 2027",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como funciona o simples nacional para empresas de medio porte",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "quem escreveu dom casmurro",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "quanto custa uma passagem para o rio",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "o que e um buraco negro",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como tirar passaporte",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "me ajuda com meu trabalho de historia",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "qual a melhor linguagem de programacao",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como se faz arroz",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "quem e o melhor jogador do mundo",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como funciona o fgts do trabalhador clt",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "quem venceu o gp de monaco em 1994",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "qual o significado dos sonhos",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "me diga as noticias de hoje",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como consertar o computador que nao liga",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "que horas sao",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como fazer uma tatuagem sozinho",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "qual o preco do ouro",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como criar um site",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como funciona a bolsa de valores",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "me conta uma historia",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como ficar rico rapido",
+      "intencao": "fora_do_escopo"
+    },
+    {
+      "pergunta": "como emagrecer com dieta",
+      "intencao": "fora_do_escopo"
+    }
+  ]
+}

@@ -4,6 +4,12 @@ Motor de inferência e Processamento de Linguagem Natural (NLP) do Chatbot Espec
 Utiliza Machine Learning clássico (TF-IDF + Regressão Logística) do scikit-learn
 treinado dinamicamente em tempo de execução ao inicializar a classe.
 Suporta intenções fixas (respostas randômicas) e dinâmicas (extração de fatos/entidades).
+
+Recursos opcionais controlados pela base JSON (todos retrocompatíveis):
+- "margem_minima" (raiz): se a diferença de probabilidade entre a 1ª e a 2ª intenção
+  mais prováveis for menor que esse valor, o bot está "em dúvida" e responde o fallback.
+- "exige_todos_termos" (intenção dinâmica): a entidade só é aceita se TODAS as palavras
+  da chave do fato aparecerem na frase (em qualquer ordem), sem casamento por palavra solta.
 """
 
 import random
@@ -13,7 +19,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import FeatureUnion, Pipeline
 
 from src.preprocessor import normalizar
 
@@ -22,6 +28,10 @@ class ChatbotEngine:
     """
     Motor central de PLN para classificação de intenções e extração de entidades.
     """
+
+    # Probabilidade mínima para que uma intenção dinâmica "vice" seja consultada no
+    # resgate de entidade (quando a entidade não é achada na intenção mais provável)
+    PROB_MIN_RESGATE: float = 0.10
 
     def __init__(self, dados_base: Dict[str, Any]) -> None:
         """
@@ -47,28 +57,63 @@ class ChatbotEngine:
         self.fatos_index: Dict[str, List[Tuple[str, str, str]]] = {}
         self._construir_indice_fatos()
 
-        # Pipeline Scikit-Learn: TF-IDF (1 a 2 ngrams) + Regressão Logística com C=10.0
-        self.pipeline: Pipeline = Pipeline(
+        # Margem mínima entre a 1ª e a 2ª intenção mais prováveis (0.0 = desativada)
+        self.margem_minima: float = float(dados_base.get("margem_minima", 0.0))
+
+        # Pipeline Scikit-Learn: TF-IDF (palavras + caracteres) + Regressão Logística balanceada
+        self.pipeline: Pipeline = self.criar_pipeline()
+
+        # Treinamento imediato na inicialização
+        self._treinar()
+
+    @staticmethod
+    def criar_pipeline() -> Pipeline:
+        """
+        Cria o pipeline de ML (usado tanto pelo chatbot quanto pelo evaluate.py,
+        garantindo que a avaliação meça exatamente o modelo que roda no chat).
+
+        Características:
+        - TF-IDF de palavras (unigramas e bigramas) + TF-IDF de n-gramas de caracteres
+          (2 a 4, dentro das fronteiras de palavra), o que torna o modelo tolerante a
+          erros de digitação e a variações como "aposentadoria"/"aposentar".
+        - Regressão Logística (C=10.0) com class_weight="balanced", para que classes com
+          mais exemplos não dominem as demais.
+
+        Returns:
+            Pipeline scikit-learn pronto para fit/predict_proba.
+        """
+        return Pipeline(
             [
                 (
                     "tfidf",
-                    TfidfVectorizer(
-                        ngram_range=(1, 2),
+                    FeatureUnion(
+                        [
+                            (
+                                "palavras",
+                                TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True),
+                            ),
+                            (
+                                "caracteres",
+                                TfidfVectorizer(
+                                    analyzer="char_wb",
+                                    ngram_range=(2, 4),
+                                    sublinear_tf=True,
+                                ),
+                            ),
+                        ]
                     ),
                 ),
                 (
                     "clf",
                     LogisticRegression(
                         C=10.0,
-                        max_iter=500,
+                        max_iter=3000,
+                        class_weight="balanced",
                         random_state=42,
                     ),
                 ),
             ]
         )
-
-        # Treinamento imediato na inicialização
-        self._treinar()
 
     def _construir_indice_fatos(self) -> None:
         """
@@ -83,8 +128,15 @@ class ChatbotEngine:
                     chave_norm = normalizar(str(chave_orig))
                     itens_fatos.append((chave_norm, str(chave_orig), str(valor)))
 
-                # Ordena decrescente pelo comprimento da chave normalizada
-                itens_fatos.sort(key=lambda item: len(item[0]), reverse=True)
+                if inc.get("exige_todos_termos", False):
+                    # Chaves com mais palavras são mais específicas: vêm primeiro
+                    itens_fatos.sort(
+                        key=lambda item: (len(item[0].split()), len(item[0])),
+                        reverse=True,
+                    )
+                else:
+                    # Ordena decrescente pelo comprimento da chave normalizada
+                    itens_fatos.sort(key=lambda item: len(item[0]), reverse=True)
                 self.fatos_index[tag] = itens_fatos
 
     def _treinar(self) -> None:
@@ -126,6 +178,16 @@ class ChatbotEngine:
         if tag not in self.fatos_index:
             return None, None
 
+        # Modo estrito: todas as palavras da chave precisam estar na frase (qualquer ordem).
+        # Não há casamento por palavra solta de chaves compostas.
+        if self.intencoes_map[tag].get("exige_todos_termos", False):
+            palavras = set(texto_norm.split())
+            for chave_norm, chave_orig, valor in self.fatos_index[tag]:
+                termos = chave_norm.split()
+                if termos and all(termo in palavras for termo in termos):
+                    return chave_orig, valor
+            return None, None
+
         # Passo 1: Casamento direto da chave inteira normalizada
         for chave_norm, chave_orig, valor in self.fatos_index[tag]:
             if not chave_norm:
@@ -161,6 +223,7 @@ class ChatbotEngine:
                 - texto_normalizado (str)
                 - intencao (str)
                 - confianca (float)
+                - margem (float): diferença entre a 1ª e a 2ª intenção mais prováveis
                 - entidade_encontrada (Optional[str])
         """
         texto_norm = normalizar(mensagem)
@@ -172,6 +235,7 @@ class ChatbotEngine:
                 "texto_normalizado": "",
                 "intencao": "desconhecida",
                 "confianca": 0.0,
+                "margem": 0.0,
                 "entidade_encontrada": None,
             }
 
@@ -183,13 +247,22 @@ class ChatbotEngine:
         intencao_predita = str(classes[indice_maior])
         confianca = float(probabilidades[indice_maior])
 
-        # Se a confiança for menor que o limiar estipulado na base
-        if confianca < self.limiar_confianca:
+        # Margem entre a 1ª e a 2ª intenção mais prováveis (mede o quanto o modelo está em dúvida)
+        if len(probabilidades) > 1:
+            segunda = float(np.sort(probabilidades)[-2])
+            margem = confianca - segunda
+        else:
+            margem = 1.0
+
+        # Se a confiança for menor que o limiar, ou se o modelo estiver em dúvida entre
+        # duas intenções (margem pequena), responde com o fallback
+        if confianca < self.limiar_confianca or margem < self.margem_minima:
             return {
                 "resposta": self.fallback,
                 "texto_normalizado": texto_norm,
                 "intencao": intencao_predita,
                 "confianca": confianca,
+                "margem": margem,
                 "entidade_encontrada": None,
             }
 
@@ -203,11 +276,30 @@ class ChatbotEngine:
                 "texto_normalizado": texto_norm,
                 "intencao": intencao_predita,
                 "confianca": confianca,
+                "margem": margem,
                 "entidade_encontrada": None,
             }
 
         # Caso 2: Intenção Dinâmica (busca fato/entidade)
         entidade, valor = self.extrair_entidade(intencao_predita, texto_norm)
+
+        # Resgate: se a entidade não está na intenção mais provável, tenta as demais
+        # intenções dinâmicas com probabilidade relevante (da mais para a menos provável)
+        if entidade is None:
+            for indice in np.argsort(probabilidades)[::-1]:
+                tag_vice = str(classes[indice])
+                if tag_vice == intencao_predita:
+                    continue
+                if float(probabilidades[indice]) < self.PROB_MIN_RESGATE:
+                    break
+                if tag_vice not in self.fatos_index:
+                    continue
+                ent_vice, val_vice = self.extrair_entidade(tag_vice, texto_norm)
+                if ent_vice is not None:
+                    intencao_predita = tag_vice
+                    intencao_config = self.intencoes_map[tag_vice]
+                    entidade, valor = ent_vice, val_vice
+                    break
 
         if entidade is not None and valor is not None:
             template = intencao_config.get("template_resposta", "{entidade}: {valor}")
@@ -217,6 +309,7 @@ class ChatbotEngine:
                 "texto_normalizado": texto_norm,
                 "intencao": intencao_predita,
                 "confianca": confianca,
+                "margem": margem,
                 "entidade_encontrada": entidade,
             }
 
@@ -230,5 +323,6 @@ class ChatbotEngine:
             "texto_normalizado": texto_norm,
             "intencao": intencao_predita,
             "confianca": confianca,
+            "margem": margem,
             "entidade_encontrada": None,
         }

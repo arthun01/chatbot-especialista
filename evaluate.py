@@ -6,22 +6,27 @@ e calcula:
 - Acurácia geral
 - Relatório de classificação detalhado (Precisão, Recall, F1-Score e Suporte)
 - Matriz de confusão formatada em formato tabular
+
+Opcionalmente (--testes), roda um conjunto de perguntas de teste escritas à parte do treino,
+verificando intenção, conteúdo da resposta e a recusa correta de perguntas fora do escopo.
 """
 
 import argparse
+import json
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import List
+from typing import Any, Dict, List
 
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
-from sklearn.pipeline import Pipeline
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
 
+from src.engine import ChatbotEngine
 from src.loader import load_base
 from src.preprocessor import normalizar
+
+# Tag usada nas bases para perguntas que o bot deve recusar
+TAG_FORA_DO_ESCOPO = "fora_do_escopo"
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -34,6 +39,12 @@ def parse_arguments() -> argparse.Namespace:
         type=str,
         default="bases/f1.json",
         help="Caminho do arquivo JSON da base de conhecimento (padrão: bases/f1.json)",
+    )
+    parser.add_argument(
+        "--testes",
+        type=str,
+        default=None,
+        help="Caminho de um JSON com perguntas de teste (ex.: bases/mei_testes.json)",
     )
     return parser.parse_args()
 
@@ -58,6 +69,78 @@ def imprimir_matriz_confusao(cm: List[List[int]], labels: List[str]) -> None:
     print("\nLegenda das classes preditas (colunas 00 a {:02d}):".format(len(labels) - 1))
     for i, label in enumerate(labels):
         print(f"  [{i:02d}] = {label}")
+
+
+def avaliar_testes(engine: ChatbotEngine, caminho_testes: Path) -> None:
+    """
+    Executa perguntas de teste (independentes dos exemplos de treino) no motor completo.
+
+    Cada teste tem: "pergunta", "intencao" (tag esperada ou "fora_do_escopo") e,
+    opcionalmente, "resposta_contem" (trecho que deve aparecer na resposta).
+
+    Regras de acerto:
+    - Pergunta dentro do escopo: a intenção predita deve ser a esperada, o bot não pode
+      cair no fallback e, se houver "resposta_contem", o trecho deve estar na resposta.
+    - Pergunta fora do escopo: o bot acerta se recusar (intenção fora_do_escopo ou fallback).
+    """
+    with open(caminho_testes, "r", encoding="utf-8") as f:
+        testes: List[Dict[str, Any]] = json.load(f)["testes"]
+
+    total_dentro = acertos_dentro = 0
+    total_fora = acertos_fora = 0
+    falhas: List[str] = []
+
+    for teste in testes:
+        pergunta = teste["pergunta"]
+        esperada = teste["intencao"]
+        trecho = teste.get("resposta_contem")
+        res = engine.processar(pergunta)
+        caiu_no_fallback = res["resposta"] == engine.fallback
+        recusou = res["intencao"] == TAG_FORA_DO_ESCOPO or caiu_no_fallback
+
+        if esperada == TAG_FORA_DO_ESCOPO:
+            total_fora += 1
+            if recusou:
+                acertos_fora += 1
+            else:
+                falhas.append(
+                    f"[FORA DO ESCOPO respondido] '{pergunta}' -> {res['intencao']} "
+                    f"({res['confianca'] * 100:.1f}%)"
+                )
+        else:
+            total_dentro += 1
+            ok = res["intencao"] == esperada and not caiu_no_fallback
+            if ok and trecho is not None:
+                ok = normalizar(trecho) in normalizar(res["resposta"])
+            if ok:
+                acertos_dentro += 1
+            else:
+                motivo = "fallback" if caiu_no_fallback else res["intencao"]
+                extra = f" | faltou trecho '{trecho}'" if (res["intencao"] == esperada and trecho) else ""
+                falhas.append(
+                    f"[ESPERADO {esperada}] '{pergunta}' -> {motivo} "
+                    f"({res['confianca'] * 100:.1f}%, margem {res['margem'] * 100:.1f}%){extra}"
+                )
+
+    print("\n" + "=" * 72)
+    print("      TESTES COM PERGUNTAS INDEPENDENTES DO TREINO")
+    print(f"      Arquivo: {caminho_testes}")
+    print("=" * 72)
+    if total_dentro:
+        print(f"Dentro do escopo: {acertos_dentro}/{total_dentro} corretas "
+              f"({acertos_dentro / total_dentro * 100:.1f}%)")
+    if total_fora:
+        print(f"Fora do escopo:   {acertos_fora}/{total_fora} recusadas corretamente "
+              f"({acertos_fora / total_fora * 100:.1f}%)")
+    total = total_dentro + total_fora
+    acertos = acertos_dentro + acertos_fora
+    if total:
+        print(f"Total:            {acertos}/{total} ({acertos / total * 100:.1f}%)")
+    if falhas:
+        print("\nFalhas:")
+        for linha in falhas:
+            print(f"  - {linha}")
+    print("=" * 72)
 
 
 def main() -> None:
@@ -101,12 +184,8 @@ def main() -> None:
     # Define o número de folds da validação cruzada estratificada (máximo 5)
     n_splits = min(5, menor_classe)
 
-    pipeline = Pipeline(
-        [
-            ("tfidf", TfidfVectorizer(ngram_range=(1, 2))),
-            ("clf", LogisticRegression(C=10.0, max_iter=500, random_state=42)),
-        ]
-    )
+    # Mesmo pipeline usado pelo chatbot (fonte única em ChatbotEngine.criar_pipeline)
+    pipeline = ChatbotEngine.criar_pipeline()
 
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
 
@@ -142,6 +221,13 @@ def main() -> None:
     print(report)
     imprimir_matriz_confusao(cm.tolist(), classes_ordenadas)
     print("=" * 72)
+
+    if args.testes:
+        caminho_testes = Path(args.testes)
+        if not caminho_testes.is_file():
+            print(f"[ERRO] Arquivo de testes não encontrado: {caminho_testes}", file=sys.stderr)
+            sys.exit(1)
+        avaliar_testes(ChatbotEngine(dados_base), caminho_testes)
 
 
 if __name__ == "__main__":
