@@ -608,6 +608,114 @@
       "intencao": "mei_vs_me"
     },
     {
+      "pergunta": "oq é das?",
+      "intencao": "glossario",
+      "resposta_contem": "Documento de Arrecadação do Simples Nacional"
+    },
+    {
+      "pergunta": "o que é das",
+      "intencao": "glossario",
+      "resposta_contem": "Documento de Arrecadação do Simples Nacional"
+    },
+    {
+      "pergunta": "o que e o das do mei",
+      "intencao": "glossario",
+      "resposta_contem": "Documento de Arrecadação do Simples Nacional"
+    },
+    {
+      "pergunta": "o que significa pgmei",
+      "intencao": "glossario",
+      "resposta_contem": "Programa Gerador"
+    },
+    {
+      "pergunta": "para que serve o pgmei",
+      "intencao": "glossario",
+      "resposta_contem": "Programa Gerador"
+    },
+    {
+      "pergunta": "o que é cnpj",
+      "intencao": "glossario",
+      "resposta_contem": "Cadastro Nacional da Pessoa Jurídica"
+    },
+    {
+      "pergunta": "oq é cnpj",
+      "intencao": "glossario",
+      "resposta_contem": "Cadastro Nacional da Pessoa Jurídica"
+    },
+    {
+      "pergunta": "oq é inss",
+      "intencao": "glossario",
+      "resposta_contem": "Instituto Nacional do Seguro Social"
+    },
+    {
+      "pergunta": "o que significa inss",
+      "intencao": "glossario",
+      "resposta_contem": "Instituto Nacional do Seguro Social"
+    },
+    {
+      "pergunta": "o que quer dizer icms",
+      "intencao": "glossario",
+      "resposta_contem": "imposto dos estados"
+    },
+    {
+      "pergunta": "o que quer dizer iss",
+      "intencao": "glossario",
+      "resposta_contem": "imposto das cidades"
+    },
+    {
+      "pergunta": "pra que serve o esocial",
+      "intencao": "glossario",
+      "resposta_contem": "empregador"
+    },
+    {
+      "pergunta": "o que é gov.br",
+      "intencao": "glossario",
+      "resposta_contem": "conta única"
+    },
+    {
+      "pergunta": "o que é fgts",
+      "intencao": "glossario",
+      "resposta_contem": "Fundo de Garantia"
+    },
+    {
+      "pergunta": "o que e simples nacional",
+      "intencao": "glossario",
+      "resposta_contem": "guia só"
+    },
+    {
+      "pergunta": "o que é carência",
+      "intencao": "glossario",
+      "resposta_contem": "contribuições"
+    },
+    {
+      "pergunta": "o que é divida ativa",
+      "intencao": "glossario",
+      "resposta_contem": "PGFN"
+    },
+    {
+      "pergunta": "o que e receita bruta",
+      "intencao": "glossario",
+      "resposta_contem": "sem descontar"
+    },
+    {
+      "pergunta": "o que é remissão",
+      "intencao": "glossario",
+      "resposta_contem": "perdão"
+    },
+    {
+      "pergunta": "o que significa essa sigla",
+      "intencao": "glossario",
+      "resposta_contem": "Posso explicar"
+    },
+    {
+      "pergunta": "oq é mei",
+      "intencao": "o_que_e_mei"
+    },
+    {
+      "pergunta": "o que é o mei",
+      "intencao": "o_que_e_mei"
+    },
+    {
       "pergunta": "qual o clima hoje em salvador",
       "intencao": "fora_do_escopo"
     },

@@ -15,7 +15,8 @@ chatbot-especialista/
 │   ├── mei.json               # Base do MEI-Bot (Microempreendedor Individual)
 │   ├── mei_testes.json        # Perguntas de teste da base MEI (usadas durante o desenvolvimento)
 │   ├── mei_testes_cego.json   # 2º conjunto de teste (escrito depois da 1ª rodada de ajustes)
-│   ├── mei_testes_final.json  # Conjunto final (escrito depois de todos os ajustes)
+│   ├── mei_testes_final.json  # 3º conjunto (escrito depois de vários ajustes)
+│   ├── mei_testes_novo.json   # 4º conjunto, o mais recente e independente
 │   └── template.json          # Molde documentado para novos temas
 ├── src/
 │   ├── __init__.py            # Exportações do pacote
@@ -121,17 +122,23 @@ O script realiza **Validação Cruzada Estratificada (`StratifiedKFold`)** sobre
 
 Com `--testes`, o script também roda perguntas escritas à parte dos exemplos de treino e informa: acerto de intenção e de conteúdo da resposta (`resposta_contem`) para perguntas **dentro do escopo**, e taxa de recusa correta para perguntas **fora do escopo**.
 
-### Resultados da base MEI (`bases/mei.json`: 39 intenções, 1.364 exemplos)
+### Resultados da base MEI (`bases/mei.json`: 40 intenções, 1.536 exemplos)
 
 | Medida | Resultado |
 |---|---|
-| Validação cruzada estratificada (5 folds) | 84,1% |
-| `mei_testes.json` (usado durante o desenvolvimento) | 163/163 |
-| `mei_testes_cego.json` (2º conjunto; falhas dele foram usadas para novos exemplos) | 94/98 (95,9%) |
-| `mei_testes_final.json` na **primeira** execução, antes de qualquer correção | 70/74 (94,6%): 46/50 dentro do escopo e 24/24 fora do escopo |
-| `mei_testes_final.json` depois de reforçar os padrões que falharam | 74/74, mas **já não é um teste independente** |
+| Validação cruzada estratificada (5 folds) | 84,0% |
+| `mei_testes.json` (usado durante o desenvolvimento) | 185/185 |
+| `mei_testes_cego.json` (2º conjunto; as falhas dele geraram novos exemplos) | 101/103 (98,1%) |
+| `mei_testes_final.json` na **primeira** execução (antes do glossário e da reescrita das respostas) | 70/74 (94,6%) |
+| `mei_testes_novo.json` na **primeira** execução, sem nenhum ajuste anterior | 94/96 (97,9%): 76/76 dentro do escopo e 18/20 fora do escopo |
 
-Considere o 94,6% como a estimativa honesta de desempenho em perguntas novas. Limitações conhecidas: perguntas fora do assunto que citam termos muito próximos do MEI (por exemplo, *"imposto de renda de aposentado"* ou *"nota fiscal de venda de imóveis"*) ainda podem receber uma resposta do bot, e algumas frases ambíguas caem no `fallback` por segurança.
+Depois de reforçar os padrões que falharam, os conjuntos `final` e `novo` passaram a 74/74 e 96/96, mas **já não são testes independentes**. Considere a faixa de **94% a 98%** como a estimativa honesta de desempenho em perguntas novas.
+
+Limitações conhecidas: perguntas fora do assunto que citam termos muito próximos do MEI (por exemplo, *"imposto de renda de aposentado"*) ainda podem receber uma resposta do bot, e algumas frases ambíguas caem no `fallback` por segurança.
+
+### Tom das respostas e glossário
+
+As respostas foram escritas em linguagem simples e acolhedora (frases curtas, listas só quando ajudam, avisos de "calma" em situações de dívida e fraude). A intenção `glossario` explica siglas e termos (DAS, PGMEI, CNPJ, INSS, ICMS, ISS, eSocial, gov.br, FGTS, Simples Nacional, SIMEI, carência, qualidade de segurado, remissão, dívida ativa, receita bruta), então perguntas como *"oq é DAS?"* têm resposta própria.
 
 ---
 

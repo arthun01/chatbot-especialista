@@ -293,6 +293,26 @@
       "intencao": "mei_vs_me"
     },
     {
+      "pergunta": "me explica o que é o DAS?",
+      "intencao": "glossario"
+    },
+    {
+      "pergunta": "qual o significado de PGMEI?",
+      "intencao": "glossario"
+    },
+    {
+      "pergunta": "da pra explicar o que e qualidade de segurado?",
+      "intencao": "glossario"
+    },
+    {
+      "pergunta": "oq eh cnpj?",
+      "intencao": "glossario"
+    },
+    {
+      "pergunta": "que sigla é essa, DAS?",
+      "intencao": "glossario"
+    },
+    {
       "pergunta": "qual o melhor time do brasil",
       "intencao": "fora_do_escopo"
     },
