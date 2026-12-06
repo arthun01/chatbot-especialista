@@ -13,10 +13,7 @@ chatbot-especialista/
 ├── bases/
 │   ├── f1.json                # Base de conhecimento de exemplo (Fórmula 1)
 │   ├── mei.json               # Base do MEI-Bot (Microempreendedor Individual)
-│   ├── mei_testes.json        # Perguntas de teste da base MEI (usadas durante o desenvolvimento)
-│   ├── mei_testes_cego.json   # 2º conjunto de teste (escrito depois da 1ª rodada de ajustes)
-│   ├── mei_testes_final.json  # 3º conjunto (escrito depois de vários ajustes)
-│   ├── mei_testes_novo.json   # 4º conjunto, o mais recente e independente
+│   ├── mei_testes.json        # Todos os testes da base MEI (perguntas e diálogos), com o campo 'rodada'
 │   └── template.json          # Molde documentado para novos temas
 ├── src/
 │   ├── __init__.py            # Exportações do pacote
@@ -39,7 +36,11 @@ chatbot-especialista/
    - **Intenções Dinâmicas (com Fatos):** O motor busca uma das chaves do dicionário `fatos` dentro do texto normalizado (respeitando fronteiras de palavras `\b` e priorizando as chaves mais específicas). Se encontrada, preenche o `template_resposta` com `{entidade}` e `{valor}`. Caso contrário, responde com a mensagem `erro_entidade`.
    - **Modo estrito (`"exige_todos_termos": true`):** a chave só casa se *todas* as suas palavras estiverem na frase, em qualquer ordem (sem casamento por palavra solta). Vários apelidos podem apontar para o mesmo valor.
    - **Resgate de entidade:** se a entidade não está na intenção mais provável, o motor consulta as outras intenções dinâmicas com probabilidade relevante (≥ 10%) antes de responder `erro_entidade`.
-6. **Recusa de perguntas fora do assunto:** a base pode ter uma intenção `fora_do_escopo` (fixa) treinada com perguntas que o bot não deve responder; ela funciona junto com o limiar e a margem.
+6. **Seguimento de conversa:** o motor guarda a última intenção dinâmica respondida. Se a mensagem seguinte é curta e traz só uma entidade dessa intenção (ex.: *"e para serviços?"*, *"e eletricista?"*), ele reaproveita a intenção anterior. Os testes isolados (`evaluate.py`) usam `processar(..., usar_contexto=False)`.
+7. **Tolerância a erros de digitação nas entidades:** nas intenções com `exige_todos_termos`, palavras longas parecidas casam com a chave (*"eletrisista"* → *eletricista*), só depois de tentar o casamento exato.
+8. **Entidade como evidência:** se a entidade da intenção dinâmica foi achada na frase, o bot aceita uma confiança até a metade do limiar (ex.: *"mei pode abrir restaurante"*).
+9. **Duas perguntas de uma vez:** quando as duas intenções mais prováveis têm probabilidade parecida e relevante, o bot usa a mensagem `fallback_ambiguo` (se existir na base) pedindo para a pessoa mandar uma pergunta por vez.
+10. **Recusa de perguntas fora do assunto:** a base pode ter uma intenção `fora_do_escopo` (fixa) treinada com perguntas que o bot não deve responder; ela funciona junto com o limiar e a margem.
 
 ---
 
@@ -112,7 +113,8 @@ python evaluate.py
 Ou especificando outra base e, opcionalmente, um conjunto de perguntas de teste independentes do treino:
 ```bash
 python evaluate.py --base bases/f1.json
-python evaluate.py --base bases/mei.json --testes bases/mei_testes_final.json
+python evaluate.py --base bases/mei.json --testes bases/mei_testes.json
+python evaluate.py --base bases/mei.json --testes bases/mei_testes.json --rodada 6   # só uma rodada
 ```
 
 O script realiza **Validação Cruzada Estratificada (`StratifiedKFold`)** sobre todos os exemplos da base e gera:
@@ -122,23 +124,26 @@ O script realiza **Validação Cruzada Estratificada (`StratifiedKFold`)** sobre
 
 Com `--testes`, o script também roda perguntas escritas à parte dos exemplos de treino e informa: acerto de intenção e de conteúdo da resposta (`resposta_contem`) para perguntas **dentro do escopo**, e taxa de recusa correta para perguntas **fora do escopo**.
 
-### Resultados da base MEI (`bases/mei.json`: 40 intenções, 1.536 exemplos)
+### Resultados da base MEI (`bases/mei.json`: 44 intenções, 1.810 exemplos)
+
+Os testes ficam todos em `bases/mei_testes.json` (perguntas e diálogos). O campo `rodada` diz quando cada teste foi escrito: a rodada 1 é de desenvolvimento (usada para ajustar o modelo), as rodadas 2 a 5 foram escritas depois de ajustes anteriores e a rodada 6 é a mais recente. **Nenhuma pergunta de teste é idêntica a um exemplo de treino** (isso é verificado ao montar a base; testes idênticos ao treino não medem generalização e são removidos).
 
 | Medida | Resultado |
 |---|---|
-| Validação cruzada estratificada (5 folds) | 84,0% |
-| `mei_testes.json` (usado durante o desenvolvimento) | 185/185 |
-| `mei_testes_cego.json` (2º conjunto; as falhas dele geraram novos exemplos) | 101/103 (98,1%) |
-| `mei_testes_final.json` na **primeira** execução (antes do glossário e da reescrita das respostas) | 70/74 (94,6%) |
-| `mei_testes_novo.json` na **primeira** execução, sem nenhum ajuste anterior | 94/96 (97,9%): 76/76 dentro do escopo e 18/20 fora do escopo |
+| Validação cruzada estratificada (5 folds) | 82,8% |
+| **Rodada 6, na primeira execução** (conjunto cego, sem duplicatas com o treino): 70/72 dentro do escopo, 23/24 fora do escopo, 7/8 mensagens de diálogo | 100/104 (96,2%); 101/104 (97,1%) corrigindo um rótulo errado do próprio teste |
+| Rodada 3, na primeira execução (antes do glossário) | 70/74 (94,6%) |
+| Todas as rodadas hoje (regressão) | 675/675, mas as rodadas 1 a 5 e as falhas da 6 já influenciaram o modelo |
+| Bateria de 115 perguntas difíceis (erros de digitação, gírias, duas perguntas, seguimentos) | só 15 caem no fallback (antes eram 38), na maioria texto sem sentido ou resposta curta como "sim" |
+| Entradas estranhas (vazio, 5.000 caracteres, emojis, tentativa de injeção) | 0 erros em 14 casos |
 
-Depois de reforçar os padrões que falharam, os conjuntos `final` e `novo` passaram a 74/74 e 96/96, mas **já não são testes independentes**. Considere a faixa de **94% a 98%** como a estimativa honesta de desempenho em perguntas novas.
+Considere a faixa de **94% a 97%** como a estimativa honesta de desempenho em perguntas novas. Observação de transparência: em versões anteriores deste projeto, alguns testes das rodadas 3 a 5 eram idênticos a exemplos de treino e inflaram os números então divulgados (97,9% e 96,5%); isso foi corrigido removendo esses testes e passando a verificar a duplicidade em todos eles.
 
-Limitações conhecidas: perguntas fora do assunto que citam termos muito próximos do MEI (por exemplo, *"imposto de renda de aposentado"*) ainda podem receber uma resposta do bot, e algumas frases ambíguas caem no `fallback` por segurança.
+Limitações conhecidas: perguntas fora do assunto muito próximas do MEI (ex.: *"imposto de renda de aposentado"*, *"seguro-desemprego de quem é CLT"*) ainda podem receber uma resposta do bot, e algumas frases ambíguas caem no `fallback` por segurança. O bot não gera texto novo: as respostas vêm sempre do JSON.
 
 ### Tom das respostas e glossário
 
-As respostas foram escritas em linguagem simples e acolhedora (frases curtas, listas só quando ajudam, avisos de "calma" em situações de dívida e fraude). A intenção `glossario` explica siglas e termos (DAS, PGMEI, CNPJ, INSS, ICMS, ISS, eSocial, gov.br, FGTS, Simples Nacional, SIMEI, carência, qualidade de segurado, remissão, dívida ativa, receita bruta), então perguntas como *"oq é DAS?"* têm resposta própria.
+As respostas foram escritas em linguagem simples e acolhedora (frases curtas, listas só quando ajudam, avisos de "calma" em situações de dívida e fraude). A intenção `glossario` explica siglas e termos (DAS, PGMEI, CNPJ, INSS, ICMS, ISS, eSocial, gov.br, FGTS, Simples Nacional, SIMEI, salário mínimo, carência, qualidade de segurado, remissão, dívida ativa, receita bruta e a diferença entre DAS e DASN), então perguntas como *"oq é DAS?"* têm resposta própria.
 
 ---
 
@@ -154,6 +159,7 @@ Para criar um chatbot especialista em outro tema (por exemplo, Medicina, Culiná
    - `nome_bot`: Nome do assistente (ex: `"CineBot"`).
    - `limiar_confianca`: Ponto de corte para fallback (ex: `0.40`).
    - `margem_minima` *(opcional)*: diferença mínima entre a 1ª e a 2ª intenções mais prováveis (ex: `0.03`); abaixo disso o bot responde o `fallback`.
+   - `fallback_ambiguo` *(opcional)*: mensagem usada quando a pessoa parece ter feito duas perguntas de uma vez.
    - `saudacao_inicial`: Mensagem exibida na abertura.
    - `fallback`: Resposta caso o bot não compreenda a pergunta.
    - `intencoes`: Lista de intenções:

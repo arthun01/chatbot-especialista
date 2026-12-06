@@ -1,9 +1,10 @@
 {
   "nome_bot": "MEI-Bot",
-  "limiar_confianca": 0.3,
+  "limiar_confianca": 0.25,
   "margem_minima": 0.03,
   "saudacao_inicial": "Oi! Eu sou o MEI-Bot e estou aqui para tirar suas dúvidas sobre o MEI (Microempreendedor Individual). Pode perguntar como abrir, quanto se paga por mês, até quanto dá para faturar, benefícios do INSS e muito mais. Os valores que eu informo são os de 2026, e vale sempre conferir no Portal do Empreendedor. Qual é a sua dúvida?",
   "fallback": "Hmm, não entendi muito bem a sua pergunta. Pode escrever de outro jeito? Por exemplo: 'quanto pago de DAS?', 'como abrir MEI?' ou 'qual o limite de faturamento?'.",
+  "fallback_ambiguo": "Acho que a sua mensagem tem mais de uma pergunta! Pode mandar uma de cada vez? Assim eu consigo responder direitinho.",
   "intencoes": [
     {
       "tag": "saudacao",
@@ -118,7 +119,21 @@
         "que bom obrigada",
         "gostei muito da explicacao",
         "otimo era isso mesmo",
-        "obrigado pela atencao"
+        "obrigado pela atencao",
+        "legal",
+        "bacana",
+        "show",
+        "massa",
+        "otimo",
+        "beleza",
+        "blz",
+        "certo",
+        "ta bom",
+        "combinado",
+        "perfeito",
+        "show de bola",
+        "entendido",
+        "fechou"
       ],
       "respostas": [
         "Por nada! Fico feliz em ajudar. Se tiver mais alguma dúvida sobre o MEI, é só falar.",
@@ -203,22 +218,37 @@
         "que e mei",
         "qual a utilidade de ser mei",
         "oq e o microempreendedor individual",
+        "significa o que a sigla mei",
+        "o que quer dizer a sigla mei",
+        "qual o significado de mei",
+        "sigla mei significado",
+        "o que e a sigla mei",
+        "quero entender melhor o que e ser mei",
+        "gostaria de entender o que e o mei",
+        "me ajuda a entender o que e mei",
+        "quero saber o que significa ser mei",
+        "o que e mei no mei",
+        "oq e mei",
+        "pra que serve o mei",
         "me explica o que e mei",
-        "significado de mei",
-        "o que e esse tal de mei",
-        "explica o mei pra mim",
-        "o que quer dizer o mei",
+        "o que e o mei no mei",
+        "o que e esse tal de o mei",
+        "pra que serve o o mei",
         "significado de o mei",
-        "o que e um mei no mei",
+        "significado de um mei",
         "o que quer dizer um mei",
-        "explica um mei pra mim",
+        "o que e esse tal de um mei",
+        "o que significa um mei",
+        "o que quer dizer microempreendedor individual",
+        "o que significa microempreendedor individual",
         "pra que serve o microempreendedor individual",
-        "o que e microempreendedor individual no mei",
-        "explica microempreendedor individual pra mim",
-        "significado de esse tal de mei",
-        "o que quer dizer esse tal de mei",
-        "o que e esse tal de esse tal de mei",
+        "o que e esse tal de microempreendedor individual",
+        "o que e esse tal de mei",
         "o que significa esse tal de mei",
+        "explica esse tal de mei pra mim",
+        "o que e esse tal de mei no mei",
+        "pra que serve ser mei",
+        "significado da sigla mei",
         "o que e ser um mei"
       ],
       "respostas": [
@@ -254,7 +284,12 @@
         "quem esta apto a ser mei",
         "regras para se enquadrar como mei",
         "como saber se posso ser mei",
-        "quais as condicoes para abrir um mei"
+        "quais as condicoes para abrir um mei",
+        "tem algum requisito",
+        "existe requisito para abrir mei",
+        "quais requisitos pra abrir mei",
+        "preciso cumprir algum requisito para ser mei",
+        "tem alguma condicao pra ser mei"
       ],
       "respostas": [
         "Para ser MEI, você precisa:\n- faturar até R$ 81 mil por ano (em 2026);\n- não ter sócio, nem ser sócio ou dono de outra empresa;\n- não ter filial;\n- ter no máximo um empregado, que ganhe um salário mínimo ou o piso da categoria;\n- trabalhar numa das atividades permitidas ao MEI;\n- ter 18 anos ou mais (de 16 a 17 só se for emancipado).\n\nServidor público federal na ativa não pode ser MEI. Servidor estadual ou municipal precisa conferir o estatuto da carreira."
@@ -297,7 +332,11 @@
         "minha esposa pode ser socia do mei",
         "meu marido pode entrar no meu mei",
         "posso colocar meu irmao como socio do mei",
-        "mei pode ter mais de um dono"
+        "mei pode ter mais de um dono",
+        "mei pode ter duas lojas",
+        "mei pode ter varias lojas",
+        "posso ter outra loja do mei em outro bairro",
+        "mei com duas unidades"
       ],
       "respostas": [
         "Não pode. O MEI não pode ter sócio nem filial, e também não pode ser sócio ou dono de outra empresa.\n\nSe o seu negócio precisar de sócios ou de mais de uma unidade, o caminho é virar microempresa (ME)."
@@ -341,7 +380,11 @@
         "onde abrir cnpj de mei",
         "onde faco o cnpj do mei",
         "preciso pagar alguma taxa para abrir mei",
-        "onde fica o site para cadastrar o mei"
+        "onde fica o site para cadastrar o mei",
+        "onde eu abro meu cnpj mei",
+        "onde faco meu cnpj de mei",
+        "onde posso abrir meu cnpj mei",
+        "onde fazer o cnpj do mei"
       ],
       "respostas": [
         "Abrir o MEI é de graça e dá para fazer pela internet, no Portal do Empreendedor. O passo a passo é este:\n1. Veja se a sua atividade está na lista de ocupações permitidas.\n2. Consulte a prefeitura para saber se você pode trabalhar no endereço que escolheu.\n3. Tenha uma conta gov.br de nível prata ou ouro.\n4. Entre em 'Formalize-se', preencha seus dados e os do negócio e aceite o termo que dispensa o alvará.\n5. Pronto! Emita o CCMEI, o certificado que traz o seu CNPJ.\n\nO capital social mínimo é de R$ 1,00. Se algum dado pessoal aparecer errado, ele vem do CPF e precisa ser corrigido antes na Receita Federal (nos Correios, no Banco do Brasil ou na Caixa)."
@@ -417,12 +460,18 @@
         "o das do mei e quanto",
         "tabela de valores do das",
         "quanto o microempreendedor paga todo mes",
-        "valor do das para comercio servicos",
-        "das do mei de industria servicos",
-        "valor do das para industria",
-        "das do mei de lojista",
-        "valor do das para prestadora",
-        "das do mei de prestador"
+        "quanto era o das de 2025",
+        "qual o das em 2027",
+        "quanto vai ser o das no ano que vem",
+        "qual era o valor do das no ano passado",
+        "qual o valor mensal do mei de industria servicos",
+        "valor do das para dois",
+        "quanto paga de das o mei de industria",
+        "das do mei de comerciante",
+        "quanto paga de das o mei de servicos",
+        "qual o valor mensal do mei de prestadora",
+        "qual o valor mensal do mei de 2027",
+        "valor do das para 2025"
       ],
       "exige_todos_termos": true,
       "template_resposta": "{valor}",
@@ -442,7 +491,12 @@
         "caminhoneiro": "O MEI caminhoneiro paga um pouco mais, porque o INSS dele é de 12% do salário mínimo (R$ 194,52 em 2026). Somando ICMS e/ou ISS, o DAS fica entre R$ 195,52 e R$ 200,52 por mês: R$ 195,52 para carga entre municípios, estados ou países; R$ 199,52 para carga dentro do município; e R$ 200,52 para produtos perigosos ou mudanças.",
         "caminhoneira": "O MEI caminhoneiro paga um pouco mais, porque o INSS dele é de 12% do salário mínimo (R$ 194,52 em 2026). Somando ICMS e/ou ISS, o DAS fica entre R$ 195,52 e R$ 200,52 por mês: R$ 195,52 para carga entre municípios, estados ou países; R$ 199,52 para carga dentro do município; e R$ 200,52 para produtos perigosos ou mudanças.",
         "caminhao": "O MEI caminhoneiro paga um pouco mais, porque o INSS dele é de 12% do salário mínimo (R$ 194,52 em 2026). Somando ICMS e/ou ISS, o DAS fica entre R$ 195,52 e R$ 200,52 por mês: R$ 195,52 para carga entre municípios, estados ou países; R$ 199,52 para carga dentro do município; e R$ 200,52 para produtos perigosos ou mudanças.",
-        "transportador": "O MEI caminhoneiro paga um pouco mais, porque o INSS dele é de 12% do salário mínimo (R$ 194,52 em 2026). Somando ICMS e/ou ISS, o DAS fica entre R$ 195,52 e R$ 200,52 por mês: R$ 195,52 para carga entre municípios, estados ou países; R$ 199,52 para carga dentro do município; e R$ 200,52 para produtos perigosos ou mudanças."
+        "transportador": "O MEI caminhoneiro paga um pouco mais, porque o INSS dele é de 12% do salário mínimo (R$ 194,52 em 2026). Somando ICMS e/ou ISS, o DAS fica entre R$ 195,52 e R$ 200,52 por mês: R$ 195,52 para carga entre municípios, estados ou países; R$ 199,52 para carga dentro do município; e R$ 200,52 para produtos perigosos ou mudanças.",
+        "2027": "O valor do DAS de 2027 depende do salário mínimo de 2027. A conta é sempre a mesma: 5% do salário mínimo de INSS, mais R$ 1,00 de ICMS (comércio ou indústria) e/ou R$ 5,00 de ISS (serviços). Em 2026, com o salário mínimo em R$ 1.621, o DAS é de R$ 82,05 (comércio ou indústria), R$ 86,05 (serviços) ou R$ 87,05 (comércio e serviços).",
+        "2025": "Em 2025, com o salário mínimo em R$ 1.518, o DAS do MEI era de R$ 76,90 (comércio ou indústria), R$ 80,90 (serviços) ou R$ 81,90 (comércio e serviços). Em 2026 subiu junto com o salário mínimo: R$ 82,05, R$ 86,05 e R$ 87,05.",
+        "dois": "Em 2026, quem faz comércio e serviços paga R$ 87,05 por mês de DAS: R$ 81,05 de INSS, R$ 1,00 de ICMS e R$ 5,00 de ISS. O valor é fixo e muda todo ano junto com o salário mínimo.",
+        "ambos": "Em 2026, quem faz comércio e serviços paga R$ 87,05 por mês de DAS: R$ 81,05 de INSS, R$ 1,00 de ICMS e R$ 5,00 de ISS. O valor é fixo e muda todo ano junto com o salário mínimo.",
+        "ambas": "Em 2026, quem faz comércio e serviços paga R$ 87,05 por mês de DAS: R$ 81,05 de INSS, R$ 1,00 de ICMS e R$ 5,00 de ISS. O valor é fixo e muda todo ano junto com o salário mínimo."
       }
     },
     {
@@ -484,10 +538,21 @@
         "qual o prazo para pagar o das do mes",
         "ate que dia vale pagar a guia do mei",
         "limite de data para pagar o das",
-        "prazo de pagamento do mei"
+        "prazo de pagamento do mei",
+        "como ver as guias pagas do mei",
+        "como consultar o extrato do das",
+        "onde vejo os das pagos",
+        "como consultar pendencias do mei",
+        "como ativar debito automatico do das",
+        "debito automatico do mei como funciona",
+        "como ver quanto devo de mei",
+        "como vejo as guias pagas",
+        "ver guias que paguei do mei",
+        "onde consulto os das que paguei",
+        "como confiro os pagamentos do mei"
       ],
       "respostas": [
-        "O DAS vence todo dia 20 e se refere ao mês anterior. Por exemplo, o DAS de abril vence em 20 de maio.\n\nPara pagar, gere a guia no PGMEI (no Portal do Simples Nacional) ou no aplicativo MEI. Dá para pagar por boleto, on-line ou por débito automático.\n\nUm lembrete importante: o pagamento é todo mês, mesmo que você não tenha vendido nada naquele mês."
+        "O DAS vence todo dia 20 e se refere ao mês anterior. Por exemplo, o DAS de abril vence em 20 de maio.\n\nPara pagar, gere a guia no PGMEI (no Portal do Simples Nacional) ou no aplicativo MEI. Dá para pagar por boleto, on-line ou por débito automático. Para ativar o débito automático, use 'SIMEI Serviços > Débito Automático do MEI'; mudanças feitas até o dia 10 já valem a partir do dia 20 do mesmo mês.\n\nPara ver o que você já pagou e o que está pendente, use a opção 'Consulta Extrato/Pendências' do PGMEI (versão completa, com código de acesso ou certificado digital).\n\nUm lembrete importante: o pagamento é todo mês, mesmo que você não tenha vendido nada naquele mês."
       ]
     },
     {
@@ -521,10 +586,21 @@
         "o que acontece com mei inadimplente",
         "meu mei esta com das em aberto",
         "divida do das o que fazer",
-        "passou do vencimento do das"
+        "passou do vencimento do das",
+        "to devendo o das",
+        "to devendo o das e agora",
+        "devo varios meses de mei",
+        "estou devendo o mei",
+        "estou com o das em atraso",
+        "atrasei o das do mei faz tempo",
+        "deixei acumular o das do mei",
+        "e se eu atrasar",
+        "e se atrasar o pagamento do mei",
+        "e se eu nao pagar o mei",
+        "e se eu esquecer de pagar o das"
       ],
       "respostas": [
-        "Calma, isso é mais comum do que parece e dá para resolver. Se o DAS atrasou, é só gerar a guia de novo no PGMEI, que já calcula a multa e os juros para você.\n\nVale resolver logo, porque enquanto o DAS não é pago:\n- aquele mês não conta para o INSS;\n- você pode perder direito a benefícios como auxílio-doença e salário-maternidade;\n- a dívida pode ir para a dívida ativa;\n- e, se passar 12 meses sem pagar o DAS nem entregar a declaração anual, o CNPJ pode ser cancelado.\n\nSe a dívida já estiver grande, dá para parcelar. É só perguntar como."
+        "Calma, isso é mais comum do que parece e dá para resolver. Se o DAS atrasou, é só gerar a guia de novo no PGMEI, que já calcula a multa e os juros para você. Para ver tudo o que está em aberto, use a opção 'Consulta Extrato/Pendências' do PGMEI.\n\nVale resolver logo, porque enquanto o DAS não é pago:\n- aquele mês não conta para o INSS;\n- você pode perder direito a benefícios como auxílio-doença e salário-maternidade (a proteção do INSS, em regra, dura até 12 meses depois da última contribuição);\n- a dívida pode ir para a dívida ativa;\n- o MEI pode ser excluído do Simples Nacional e do SIMEI;\n- e, se passar 12 meses seguidos sem pagar o DAS nem entregar a declaração anual, o CNPJ pode ser cancelado.\n\nSe a dívida já estiver grande, dá para parcelar. É só perguntar como."
       ]
     },
     {
@@ -556,7 +632,15 @@
         "qual a parcela minima do mei",
         "como funciona o parcelamento do mei",
         "renegociar divida mei",
-        "quero parcelar meus debitos de mei"
+        "quero parcelar meus debitos de mei",
+        "tem como negociar o das acumulado",
+        "da para negociar o das que ficou acumulado",
+        "como negociar os das que acumularam",
+        "negociar dividas do das que acumulou",
+        "dividir em varias vezes os das atrasados",
+        "parcelar o que devo do mei em varias vezes",
+        "consigo parcelar os das que estou devendo",
+        "posso pagar o que devo do mei em prestacoes"
       ],
       "respostas": [
         "Dá, sim! O MEI pode parcelar as dívidas do DAS.\n\nSe a dívida ainda está na Receita Federal, o pedido é feito no Portal do Simples Nacional ou no e-CAC, na opção 'Parcelamento - Microempreendedor Individual'. Dá para dividir em até 60 parcelas de, no mínimo, R$ 50, e é preciso pagar a primeira no vencimento para o pedido valer.\n\nSe a dívida já foi para a dívida ativa, o pedido é no portal Regularize, da PGFN. Nesse caso a parcela mínima é de R$ 300, e o parcelamento só vale depois do pagamento da primeira parcela."
@@ -669,22 +753,36 @@
         "se eu ficar gravida sendo mei",
         "engravidei sendo mei e agora",
         "estou gravida e sou mei tenho algum auxilio",
-        "aposentadoria tempo para mei",
+        "mei tem direito a decimo terceiro",
+        "mei tem ferias remuneradas",
+        "mei tem fgts proprio",
+        "mei recebe seguro desemprego",
+        "se eu me machucar e ficar sem trabalhar o mei cobre",
+        "mei tem direito a algum auxilio se quebrar a perna",
+        "aposentadoria",
+        "aposentadoria mei",
+        "me aposentar",
+        "aposentar como mei",
+        "aposentadoria do mei",
+        "como me aposentar sendo mei",
+        "o mei recebe tempo contribuicao",
         "mei tem direito a aposentadoria tempo contribuicao",
-        "mei tem direito a aposentadoria invalidez",
-        "incapacidade permanente para mei",
-        "aposentadoria idade para mei",
-        "mei tem direito a aposentar idade",
-        "mei tem direito a aposenta",
-        "aposentadoria para mei",
-        "mei tem direito a incapacidade temporaria",
-        "doenca para mei",
-        "bebe para mei",
-        "quero saber sobre engravidei do mei",
-        "quero saber sobre falecimento do mei",
-        "mei pode pedir pensao morte",
+        "mei pode pedir invalidez",
+        "mei tem direito a aposentadoria incapacidade",
+        "quero saber sobre aposentar idade do mei",
+        "como funciona aposentadoria idade no mei",
+        "mei tem direito a aposentadoria",
+        "o mei recebe aposentar",
+        "quero saber sobre auxilio doenca do mei",
+        "o mei recebe auxilio incapacidade",
+        "mei tem direito a adocao",
+        "quero saber sobre gravida do mei",
+        "como funciona obito no mei",
+        "pensao para mei",
         "como funciona auxilio reclusao no mei",
-        "preso para mei"
+        "preso para mei",
+        "quero saber sobre fgts do mei",
+        "como funciona 13o no mei"
       ],
       "exige_todos_termos": true,
       "template_resposta": "{valor}",
@@ -696,8 +794,8 @@
         "aposentadoria incapacidade": "Aposentadoria por incapacidade permanente (a antiga aposentadoria por invalidez): em regra, é preciso ter 12 contribuições mensais, mas não há esse tempo mínimo em caso de acidente ou de doenças previstas em lei. Quem se aposenta por esse motivo precisa dar baixa no MEI, porque não pode continuar trabalhando.",
         "aposentadoria invalidez": "Aposentadoria por incapacidade permanente (a antiga aposentadoria por invalidez): em regra, é preciso ter 12 contribuições mensais, mas não há esse tempo mínimo em caso de acidente ou de doenças previstas em lei. Quem se aposenta por esse motivo precisa dar baixa no MEI, porque não pode continuar trabalhando.",
         "invalidez": "Aposentadoria por incapacidade permanente (a antiga aposentadoria por invalidez): em regra, é preciso ter 12 contribuições mensais, mas não há esse tempo mínimo em caso de acidente ou de doenças previstas em lei. Quem se aposenta por esse motivo precisa dar baixa no MEI, porque não pode continuar trabalhando.",
-        "aposentadoria idade": "Aposentadoria por idade: mulheres precisam ter 62 anos de idade e 15 anos de contribuição; homens, 65 anos de idade e 20 anos de contribuição. Só conta o tempo em que o DAS foi pago, e as contribuições já feitas não se perdem. Para saber se existe alguma regra de transição no seu caso, vale consultar o INSS (telefone 135 ou aplicativo Meu INSS).",
-        "aposentar idade": "Aposentadoria por idade: mulheres precisam ter 62 anos de idade e 15 anos de contribuição; homens, 65 anos de idade e 20 anos de contribuição. Só conta o tempo em que o DAS foi pago, e as contribuições já feitas não se perdem. Para saber se existe alguma regra de transição no seu caso, vale consultar o INSS (telefone 135 ou aplicativo Meu INSS).",
+        "aposentadoria idade": "Aposentadoria por idade: mulheres precisam ter 62 anos de idade e 15 anos de contribuição (180 contribuições mensais); homens, 65 anos de idade e 20 anos de contribuição (240 contribuições mensais). Só conta o tempo em que o DAS foi pago, e as contribuições já feitas não se perdem. Contribuições de empregos antigos com carteira assinada também contam. Para saber se existe alguma regra de transição no seu caso, vale consultar o INSS (telefone 135 ou aplicativo Meu INSS).",
+        "aposentar idade": "Aposentadoria por idade: mulheres precisam ter 62 anos de idade e 15 anos de contribuição (180 contribuições mensais); homens, 65 anos de idade e 20 anos de contribuição (240 contribuições mensais). Só conta o tempo em que o DAS foi pago, e as contribuições já feitas não se perdem. Contribuições de empregos antigos com carteira assinada também contam. Para saber se existe alguma regra de transição no seu caso, vale consultar o INSS (telefone 135 ou aplicativo Meu INSS).",
         "aposentadoria": "O MEI pode se aposentar, sim! Existem dois caminhos:\n- por idade: mulheres com 62 anos e 15 anos de contribuição; homens com 65 anos e 20 anos de contribuição;\n- por incapacidade permanente, quando a pessoa não consegue mais trabalhar (em regra, são necessárias 12 contribuições).\nA aposentadoria só por tempo de contribuição acabou em 2019, com a reforma da Previdência. E só conta o tempo em que o DAS foi pago.",
         "aposentar": "O MEI pode se aposentar, sim! Existem dois caminhos:\n- por idade: mulheres com 62 anos e 15 anos de contribuição; homens com 65 anos e 20 anos de contribuição;\n- por incapacidade permanente, quando a pessoa não consegue mais trabalhar (em regra, são necessárias 12 contribuições).\nA aposentadoria só por tempo de contribuição acabou em 2019, com a reforma da Previdência. E só conta o tempo em que o DAS foi pago.",
         "aposenta": "O MEI pode se aposentar, sim! Existem dois caminhos:\n- por idade: mulheres com 62 anos e 15 anos de contribuição; homens com 65 anos e 20 anos de contribuição;\n- por incapacidade permanente, quando a pessoa não consegue mais trabalhar (em regra, são necessárias 12 contribuições).\nA aposentadoria só por tempo de contribuição acabou em 2019, com a reforma da Previdência. E só conta o tempo em que o DAS foi pago.",
@@ -733,7 +831,13 @@
         "acidentado": "Auxílio por incapacidade temporária (o antigo auxílio-doença): é o benefício para quando você precisa ficar afastado do trabalho por doença ou acidente. Em regra, é preciso ter 12 contribuições mensais. Não há esse tempo mínimo se for acidente ou uma das doenças previstas em lei. O pedido é feito pelo Meu INSS ou pelo telefone 135. Se você pedir em até 30 dias depois de se afastar, o pagamento conta desde o primeiro dia.",
         "doente": "Auxílio por incapacidade temporária (o antigo auxílio-doença): é o benefício para quando você precisa ficar afastado do trabalho por doença ou acidente. Em regra, é preciso ter 12 contribuições mensais. Não há esse tempo mínimo se for acidente ou uma das doenças previstas em lei. O pedido é feito pelo Meu INSS ou pelo telefone 135. Se você pedir em até 30 dias depois de se afastar, o pagamento conta desde o primeiro dia.",
         "incapacidade permanente": "Aposentadoria por incapacidade permanente (a antiga aposentadoria por invalidez): em regra, é preciso ter 12 contribuições mensais, mas não há esse tempo mínimo em caso de acidente ou de doenças previstas em lei. Quem se aposenta por esse motivo precisa dar baixa no MEI, porque não pode continuar trabalhando.",
-        "invalido": "Aposentadoria por incapacidade permanente (a antiga aposentadoria por invalidez): em regra, é preciso ter 12 contribuições mensais, mas não há esse tempo mínimo em caso de acidente ou de doenças previstas em lei. Quem se aposenta por esse motivo precisa dar baixa no MEI, porque não pode continuar trabalhando."
+        "invalido": "Aposentadoria por incapacidade permanente (a antiga aposentadoria por invalidez): em regra, é preciso ter 12 contribuições mensais, mas não há esse tempo mínimo em caso de acidente ou de doenças previstas em lei. Quem se aposenta por esse motivo precisa dar baixa no MEI, porque não pode continuar trabalhando.",
+        "13 salario": "O MEI é empresário, e não empregado, então não tem 13º salário, férias remuneradas nem FGTS próprios: esses são direitos de quem trabalha com carteira assinada. A proteção do MEI vem do INSS: aposentadoria por idade, auxílio por incapacidade, aposentadoria por incapacidade permanente e salário-maternidade, e, para a família, pensão por morte e auxílio-reclusão.",
+        "13o salario": "O MEI é empresário, e não empregado, então não tem 13º salário, férias remuneradas nem FGTS próprios: esses são direitos de quem trabalha com carteira assinada. A proteção do MEI vem do INSS: aposentadoria por idade, auxílio por incapacidade, aposentadoria por incapacidade permanente e salário-maternidade, e, para a família, pensão por morte e auxílio-reclusão.",
+        "13o": "O MEI é empresário, e não empregado, então não tem 13º salário, férias remuneradas nem FGTS próprios: esses são direitos de quem trabalha com carteira assinada. A proteção do MEI vem do INSS: aposentadoria por idade, auxílio por incapacidade, aposentadoria por incapacidade permanente e salário-maternidade, e, para a família, pensão por morte e auxílio-reclusão.",
+        "decimo terceiro": "O MEI é empresário, e não empregado, então não tem 13º salário, férias remuneradas nem FGTS próprios: esses são direitos de quem trabalha com carteira assinada. A proteção do MEI vem do INSS: aposentadoria por idade, auxílio por incapacidade, aposentadoria por incapacidade permanente e salário-maternidade, e, para a família, pensão por morte e auxílio-reclusão.",
+        "ferias": "O MEI é empresário, e não empregado, então não tem 13º salário, férias remuneradas nem FGTS próprios: esses são direitos de quem trabalha com carteira assinada. A proteção do MEI vem do INSS: aposentadoria por idade, auxílio por incapacidade, aposentadoria por incapacidade permanente e salário-maternidade, e, para a família, pensão por morte e auxílio-reclusão.",
+        "fgts": "O MEI é empresário, e não empregado, então não tem 13º salário, férias remuneradas nem FGTS próprios: esses são direitos de quem trabalha com carteira assinada. A proteção do MEI vem do INSS: aposentadoria por idade, auxílio por incapacidade, aposentadoria por incapacidade permanente e salário-maternidade, e, para a família, pensão por morte e auxílio-reclusão."
       }
     },
     {
@@ -804,10 +908,20 @@
         "posso nao emitir nota fiscal sendo mei",
         "emitir nota de produto mei",
         "nota fiscal para o mei como fazer",
-        "mei precisa de certificado digital"
+        "mei precisa de certificado digital",
+        "nf do mei como faz",
+        "como emitir nf",
+        "emitir nf mei",
+        "nfs-e mei",
+        "nf-e mei",
+        "como faco a nf",
+        "mei emite nf",
+        "preciso emitir nf",
+        "quando o mei precisa de inscricao estadual",
+        "o mei precisa de ie"
       ],
       "respostas": [
-        "Depende de para quem você vende (regras de 2026):\n- Cliente empresa (com CNPJ): você precisa emitir nota fiscal, a não ser que a empresa emita a nota de entrada.\n- Cliente pessoa física: você não é obrigado, só se ela pedir.\n\nPara serviços, a nota é a NFS-e do padrão nacional, emitida de graça no emissor nacional, sem precisar de certificado digital. Para vender produtos com nota (NF-e), você pode precisar de inscrição estadual, então vale confirmar na Secretaria da Fazenda do seu estado.\n\nAtenção: as regras de nota fiscal vão mudar um pouco em 2027, por causa da reforma tributária. Confirme no Portal do Empreendedor."
+        "Depende de para quem você vende (regras de 2026):\n- Cliente empresa (com CNPJ): você precisa emitir nota fiscal, a não ser que a empresa emita a nota de entrada.\n- Cliente pessoa física: você não é obrigado, só se ela pedir.\n\nPara serviços, a nota é a NFS-e (nota fiscal de serviços eletrônica), e a forma de emitir varia de cidade para cidade: em geral, no site da prefeitura ou no emissor nacional. Você não precisa de certificado digital.\n\nDica: as notas do MEI não destacam imposto, porque ele já está dentro do DAS, e é preciso guardá-las por 5 anos.\n\nSobre inscrição estadual: quem só presta serviços ou faz transporte dentro da cidade não precisa. Quem trabalha com comércio, indústria ou transporte entre cidades e estados, em regra, precisa se inscrever na Secretaria da Fazenda do estado.\n\nAtenção: as regras de nota fiscal vão mudar um pouco em 2027, por causa da reforma tributária. Confirme no Portal do Empreendedor."
       ]
     },
     {
@@ -1266,6 +1380,10 @@
         "jovem de 17 anos pode ter mei",
         "menor de 18 anos pode ter mei",
         "com 16 anos posso ser mei",
+        "tenho 15 anos posso abrir mei",
+        "com 17 anos posso ser mei",
+        "menor de 16 anos pode ser mei",
+        "tenho 14 anos e quero ser mei",
         "servidor publico federal pode abrir mei",
         "servidor federal pode ser mei",
         "posso abrir mei sendo servidor municipal",
@@ -1286,13 +1404,15 @@
         "posso abrir mei sendo auxilio doenca",
         "incapacidade temporaria pode ser mei",
         "sou pensionista posso me formalizar como mei",
-        "posso abrir mei sendo menor idade",
+        "posso abrir mei sendo adolescente",
         "sou menor posso me formalizar como mei",
         "estrangeiro pode abrir mei",
         "sou estrangeira posso me formalizar como mei",
         "sendo spc posso ser mei",
         "sendo nome sujo posso ser mei",
-        "cpf bloqueado pode abrir mei"
+        "cpf bloqueado pode abrir mei",
+        "sou 13 anos posso me formalizar como mei",
+        "15 anos pode ser mei"
       ],
       "exige_todos_termos": true,
       "template_resposta": "{valor}",
@@ -1311,8 +1431,8 @@
         "aposentado incapacidade": "Atenção: quem recebe aposentadoria por invalidez (hoje chamada de incapacidade permanente) e volta a trabalhar como MEI é considerado recuperado e deixa de receber o benefício. E quem já é MEI e se aposenta por invalidez precisa dar baixa no CNPJ.",
         "aposentado": "Pode, sim! Só que a contribuição como MEI, para quem já é aposentado, não dá direito a uma segunda aposentadoria. Você continua tendo direito ao salário-maternidade e à reabilitação profissional do INSS. Atenção: quem recebe aposentadoria por invalidez deixa de receber o benefício ao trabalhar como MEI.",
         "aposentada": "Pode, sim! Só que a contribuição como MEI, para quem já é aposentado, não dá direito a uma segunda aposentadoria. Você continua tendo direito ao salário-maternidade e à reabilitação profissional do INSS. Atenção: quem recebe aposentadoria por invalidez deixa de receber o benefício ao trabalhar como MEI.",
-        "bolsa familia": "Abrir um MEI não cancela o Bolsa Família na hora. O benefício só é afetado se a renda da família passar do limite do programa, e mesmo assim o cancelamento não é imediato: só acontece quando o cadastro é atualizado. Existe também uma regra de proteção para quem tem aumento de renda. Para ter certeza do seu caso, confirme no CadÚnico.",
-        "auxilio brasil": "Abrir um MEI não cancela o Bolsa Família na hora. O benefício só é afetado se a renda da família passar do limite do programa, e mesmo assim o cancelamento não é imediato: só acontece quando o cadastro é atualizado. Existe também uma regra de proteção para quem tem aumento de renda. Para ter certeza do seu caso, confirme no CadÚnico.",
+        "bolsa familia": "Abrir um MEI não cancela o Bolsa Família na hora. O benefício só é afetado se a renda da família passar do limite do programa, e mesmo assim o cancelamento não é imediato: só acontece na atualização do cadastro. Hoje, a família continua no programa enquanto a renda por pessoa for de até R$ 218; se a renda subir, mas ficar até meio salário mínimo por pessoa, ela recebe metade do valor por mais 24 meses. Para calcular o quanto você ganhou como MEI, desconte as despesas do negócio. Em caso de dúvida, confirme no CadÚnico.",
+        "auxilio brasil": "Abrir um MEI não cancela o Bolsa Família na hora. O benefício só é afetado se a renda da família passar do limite do programa, e mesmo assim o cancelamento não é imediato: só acontece na atualização do cadastro. Hoje, a família continua no programa enquanto a renda por pessoa for de até R$ 218; se a renda subir, mas ficar até meio salário mínimo por pessoa, ela recebe metade do valor por mais 24 meses. Para calcular o quanto você ganhou como MEI, desconte as despesas do negócio. Em caso de dúvida, confirme no CadÚnico.",
         "bpc": "Quem recebe o BPC/LOAS pode se formalizar como MEI e não perde o benefício de imediato. O Serviço Social pode reavaliar a situação e, se perceber que a renda da família aumentou, pode decidir que o benefício não precisa continuar.",
         "loas": "Quem recebe o BPC/LOAS pode se formalizar como MEI e não perde o benefício de imediato. O Serviço Social pode reavaliar a situação e, se perceber que a renda da família aumentou, pode decidir que o benefício não precisa continuar.",
         "seguro desemprego": "Quem recebe seguro-desemprego pode abrir um MEI, mas corre o risco de ter o benefício suspenso. Se isso acontecer, é preciso recorrer a um posto do Ministério do Trabalho. Já o MEI sem carteira assinada não tem direito a seguro-desemprego; com carteira assinada, o direito depende das regras da lei.",
@@ -1328,7 +1448,13 @@
         "negativado": "Pode, sim. Dívidas ou restrições no nome (Serasa, SPC) não impedem você de se formalizar como MEI.",
         "serasa": "Pode, sim. Dívidas ou restrições no nome (Serasa, SPC) não impedem você de se formalizar como MEI.",
         "spc": "Pode, sim. Dívidas ou restrições no nome (Serasa, SPC) não impedem você de se formalizar como MEI.",
-        "cpf bloqueado": "Com o CPF bloqueado não dá para concluir a abertura. Procure a Receita Federal para regularizar o CPF e depois volte ao Portal do Empreendedor."
+        "cpf bloqueado": "Com o CPF bloqueado não dá para concluir a abertura. Procure a Receita Federal para regularizar o CPF e depois volte ao Portal do Empreendedor.",
+        "17 anos": "Menores de 18 anos só podem ser MEI se tiverem mais de 16 anos e forem emancipados.",
+        "16 anos": "Menores de 18 anos só podem ser MEI se tiverem mais de 16 anos e forem emancipados.",
+        "15 anos": "Com menos de 16 anos não é possível ser MEI. A partir dos 16 anos, só se for emancipado.",
+        "14 anos": "Com menos de 16 anos não é possível ser MEI. A partir dos 16 anos, só se for emancipado.",
+        "13 anos": "Com menos de 16 anos não é possível ser MEI. A partir dos 16 anos, só se for emancipado.",
+        "12 anos": "Com menos de 16 anos não é possível ser MEI. A partir dos 16 anos, só se for emancipado."
       }
     },
     {
@@ -1410,10 +1536,14 @@
         "quero deixar de ser mei",
         "nao quero continuar como mei",
         "como parar de pagar o mei de vez",
-        "quero sair do mei"
+        "quero sair do mei",
+        "como emitir o comprovante de baixa do mei",
+        "certidao de baixa do cnpj mei",
+        "depois de dar baixa posso continuar pagando inss",
+        "posso contribuir para o inss depois da baixa do mei"
       ],
       "respostas": [
-        "Para fechar o MEI, é só entrar no Portal do Empreendedor com a sua conta gov.br e pedir a baixa. Depois disso:\n- entregue a declaração anual de extinção (DASN-SIMEI) até o último dia do mês em que você encerrou;\n- continue pagando o DAS dos meses em que a empresa esteve aberta, inclusive o do mês da baixa.\n\nFique atento a três coisas: as dívidas não somem com a baixa (continuam e podem ser cobradas ou parceladas); a baixa do CNPJ não cancela sozinha as inscrições e licenças da prefeitura ou do estado, que você deve tratar nos próprios órgãos; e o mesmo CNPJ não reabre, então, para voltar a ser MEI, é preciso fazer uma nova inscrição.\n\nSe for o caso de um MEI que faleceu, procure a Receita Federal ou veja as orientações no Portal do Empreendedor."
+        "Para fechar o MEI, é só entrar no Portal do Empreendedor com a sua conta gov.br e pedir a baixa. Depois disso:\n- entregue a declaração anual de extinção (DASN-SIMEI) até o último dia do mês em que você encerrou;\n- continue pagando o DAS dos meses em que a empresa esteve aberta, inclusive o do mês da baixa.\n\nFique atento a três coisas: as dívidas não somem com a baixa (continuam e podem ser cobradas ou parceladas); a baixa do CNPJ não cancela sozinha as inscrições e licenças da prefeitura ou do estado, que você deve tratar nos próprios órgãos; e o mesmo CNPJ não reabre, então, para voltar a ser MEI, é preciso abrir outro CNPJ.\n\nDepois da baixa, dá para continuar contribuindo para o INSS como segurado facultativo. O comprovante do encerramento é a Certidão de Baixa de Inscrição no CNPJ, que você emite no site da Receita Federal quando a situação do CNPJ já estiver como 'Baixada'.\n\nSe for o caso de um MEI que faleceu, procure a Receita Federal ou veja as orientações no Portal do Empreendedor."
       ]
     },
     {
@@ -1451,10 +1581,17 @@
         "onde mudo o endereco do mei",
         "alterar endereco cadastrado no mei",
         "atualizar o endereco do meu mei apos mudanca de casa",
-        "troquei de endereco e o mei esta com o antigo"
+        "troquei de endereco e o mei esta com o antigo",
+        "como mudar o nome do meu mei",
+        "como registrar a marca do meu mei",
+        "posso usar nome fantasia no mei",
+        "nome fantasia do mei",
+        "mei tem nome fantasia",
+        "como colocar nome fantasia no mei",
+        "como mudo o nome da minha empresa mei"
       ],
       "respostas": [
-        "Para mudar endereço, telefone ou atividades do MEI, use o serviço de atualização cadastral no Portal do Empreendedor, com a sua conta gov.br.\n\nAlgumas dicas:\n- O MEI tem uma atividade principal e pode ter até 15 secundárias, todas da lista de permitidas. Mudar de atividade pode alterar o valor do DAS, por causa do ICMS e do ISS.\n- Nome e data de nascimento vêm do CPF, e se estiverem errados você corrige na Receita Federal.\n- O CNPJ do MEI é pessoal: não dá para vender nem passar para outra pessoa. Quem for assumir o negócio precisa abrir o próprio MEI.\n- Depois de alterar, emita o CCMEI atualizado."
+        "Para mudar endereço, telefone ou atividades do MEI, use o serviço de atualização cadastral no Portal do Empreendedor, com a sua conta gov.br. É gratuito e pode ser feito a qualquer momento.\n\nAlgumas dicas:\n- O MEI tem uma atividade principal e pode ter até 15 secundárias, todas da lista de permitidas. Mudar de atividade pode alterar o valor do DAS, por causa do ICMS e do ISS.\n- Nome e data de nascimento vêm do CPF, e se estiverem errados você corrige na Receita Federal.\n- O nome da empresa do MEI segue um padrão da Receita (os 8 primeiros dígitos do CNPJ mais o seu nome) e não pode ser alterado. O nome fantasia deixou de existir no CNPJ desde 15/11/2023; para proteger uma marca, o caminho é o INPI.\n- O CNPJ do MEI é pessoal: não dá para vender nem passar para outra pessoa. Quem for assumir o negócio precisa abrir o próprio MEI.\n- Depois de alterar, emita o CCMEI atualizado."
       ]
     },
     {
@@ -1482,10 +1619,15 @@
         "certificado da condicao de mei",
         "cade meu certificado do mei",
         "preciso do ccmei",
-        "baixar documento do mei"
+        "baixar documento do mei",
+        "como descobrir meu cnpj mei",
+        "qual e o meu cnpj de mei",
+        "esqueci o cnpj do meu mei",
+        "onde acho o numero do meu cnpj",
+        "como saber o cnpj do meu mei"
       ],
       "respostas": [
-        "O CCMEI é o Certificado da Condição de Microempreendedor Individual: o documento que comprova que você é MEI e traz o número do seu CNPJ. Ele substitui o Requerimento de Empresário.\n\nPara emitir, entre no Portal do Empreendedor com a sua conta gov.br e procure 'Emissão de comprovante (CCMEI)'. Sempre que você alterar algum dado do MEI, emita um novo. Se você migrou para outro tipo de empresa (como microempresa), não consegue mais emitir o CCMEI."
+        "O CCMEI é o Certificado da Condição de Microempreendedor Individual: o documento que comprova que você é MEI e traz o número do seu CNPJ. Ele substitui o Requerimento de Empresário.\n\nPara emitir, entre no Portal do Empreendedor com a sua conta gov.br e procure 'Emissão de comprovante (CCMEI)'. Sempre que você alterar algum dado do MEI, emita um novo. Se você migrou para outro tipo de empresa (como microempresa), não consegue mais emitir o CCMEI.\n\nPerdeu o número do CNPJ? Dá para ver as empresas ligadas ao seu CPF em 'Minhas Empresas', no portal Redesim."
       ]
     },
     {
@@ -1517,7 +1659,7 @@
         "preciso falar com a prefeitura para abrir mei"
       ],
       "respostas": [
-        "Boa notícia: ao se formalizar, o MEI assina um termo que dispensa alvará e licença de funcionamento, então dá para começar a trabalhar logo.\n\nMesmo assim, o MEI precisa seguir as regras da cidade (de zoneamento, sanitárias, ambientais e de segurança). Por isso, antes de abrir, vale fazer a consulta prévia na prefeitura, para saber se a sua atividade pode ser exercida no endereço que você quer. Se a prefeitura achar que não pode, será preciso se regularizar ou mudar de endereço."
+        "Boa notícia: ao se formalizar, o MEI assina um termo que dispensa alvará e licença de funcionamento, então dá para começar a trabalhar logo. Se você se cadastrou antes de 1º de setembro de 2020, entre em 'Atualização Cadastral' e concorde com o termo de dispensa; quem se cadastrou depois já tem a dispensa automática.\n\nMesmo assim, o MEI precisa seguir as regras da cidade (de zoneamento, sanitárias, ambientais e de segurança). Por isso, antes de abrir, vale fazer a consulta prévia na prefeitura, para saber se a sua atividade pode ser exercida no endereço que você quer. Se a prefeitura achar que não pode, será preciso se regularizar ou mudar de endereço."
       ]
     },
     {
@@ -1821,7 +1963,7 @@
         "identifiquei mei desconhecido no meu nome"
       ],
       "respostas": [
-        "Sinto muito por isso. Se abriram ou alteraram um MEI no seu nome sem autorização, isso é fraude, mas dá para resolver. O que fazer:\n- registre um boletim de ocorrência;\n- procure a Receita Federal (telefone 146 ou uma unidade de atendimento) para regularizar o CNPJ;\n- proteja a sua conta gov.br: troque a senha e ative a verificação em duas etapas;\n- fique de olho em dívidas ou declarações em seu nome.\n\nO Portal do Empreendedor também tem orientações sobre fraudes."
+        "Sinto muito por isso. Se abriram ou alteraram um MEI no seu nome sem autorização, é fraude, mas dá para resolver. O caminho oficial é este:\n- registre um boletim de ocorrência;\n- peça à Receita Federal a anulação do CNPJ, pelo e-CAC ou presencialmente (com agendamento), levando o boletim e as imagens das consultas que mostram esse CNPJ ligado ao seu CPF;\n- para descobrir qual é o CNPJ ligado ao seu CPF, use a opção 'Minhas Empresas', do portal Redesim;\n- não pague nenhum DAS desse MEI;\n- se a sua conta gov.br foi usada indevidamente, recupere o acesso a ela.\n\nSe o pedido for aceito, os débitos federais gerados por essa inscrição são anulados."
       ]
     },
     {
@@ -1848,7 +1990,7 @@
         "das pago a maior"
       ],
       "respostas": [
-        "Se você pagou o DAS duas vezes ou a mais, dá para pedir o dinheiro de volta à Receita Federal, pelo Portal do Simples Nacional ou pelo e-CAC. O prazo é de 5 anos a partir da data do pagamento.\n\nNão existe compensação automática com guias futuras: o caminho é o pedido de restituição. Guarde os comprovantes de pagamento."
+        "Se você pagou o DAS duas vezes ou a mais, dá para pedir o dinheiro de volta à Receita Federal, pelo aplicativo Pedido Eletrônico de Restituição, do Portal do Simples Nacional. O prazo é de 5 anos a partir da data do pagamento.\n\nNão dá para compensar o valor pago a mais com a guia do mês seguinte: o caminho é o pedido de restituição. Guarde os comprovantes de pagamento."
       ]
     },
     {
@@ -2000,6 +2142,7 @@
         "como vender mais",
         "como atrair clientes para minha loja",
         "como fazer propaganda no instagram",
+        "como criar um site",
         "como criar um aplicativo",
         "como criar um email",
         "como criar uma conta no instagram",
@@ -2039,46 +2182,76 @@
         "diferenca entre samba e pagode",
         "qual a diferenca entre ingles britanico e americano",
         "qual a diferenca entre gripe e resfriado",
-        "o que quer dizer blockchain",
-        "o que significa blockchain",
-        "pra que serve o inflacao",
-        "o que significa fotossintese",
-        "o que e bitcoin",
-        "oq e bitcoin",
-        "significado de democracia",
-        "pra que serve o democracia",
-        "o que significa gravidade",
+        "me da um conselho de vida",
+        "vc e melhor que o chatgpt",
+        "qual a sua cor favorita",
+        "voce tem namorada",
+        "me conta um segredo",
+        "qual o sentido da vida",
+        "voce gosta de musica",
+        "quantos anos voce tem",
+        "onde voce mora",
+        "voce dorme",
+        "como fazer declaracao de imposto de renda de assalariado",
+        "imposto de renda de pessoa fisica como declarar",
+        "como declarar imposto de renda da pessoa fisica este ano",
+        "que horas sao",
+        "que dia e hoje",
+        "que dia da semana e hoje",
+        "como consultar o saldo do fgts",
+        "ver saldo do fgts do trabalhador",
+        "como sacar o fgts",
+        "qual o saldo do meu cartao",
+        "como ver o saldo da conta",
+        "qual a hora agora",
+        "que mes estamos",
+        "como funciona o seguro desemprego para quem trabalha de clt",
+        "como pedir seguro desemprego quando for demitido",
+        "qual o valor do seguro desemprego",
+        "quantas parcelas do seguro desemprego eu recebo",
+        "significado de blockchain",
+        "pra que serve o blockchain",
+        "o que significa inflacao",
+        "o que e inflacao",
+        "oq e fotossintese",
+        "pra que serve o fotossintese",
+        "o que e esse tal de bitcoin",
+        "significado de bitcoin",
+        "explica democracia pra mim",
+        "o que quer dizer democracia",
+        "significado de gravidade",
         "o que e gravidade",
-        "oq e dna",
-        "pra que serve o dna",
-        "o que e esse tal de buraco negro",
+        "o que e dna",
+        "o que significa dna",
+        "o que significa buraco negro",
         "significado de buraco negro",
-        "explica algoritmo pra mim",
-        "o que quer dizer algoritmo",
+        "o que e algoritmo",
         "significado de machine learning",
-        "o que e vacina",
-        "o que significa vacina",
-        "o que significa aquecimento global",
-        "significado de aquecimento global",
+        "me explica o que e machine learning",
+        "me explica o que e vacina",
+        "o que e esse tal de vacina",
+        "me explica o que e aquecimento global",
+        "o que quer dizer aquecimento global",
         "o que e internet",
-        "significado de poesia",
+        "significado de internet",
+        "o que quer dizer poesia",
         "me explica o que e poesia",
-        "me explica o que e filosofia",
-        "o que e esse tal de filosofia",
+        "o que significa filosofia",
+        "o que e filosofia",
         "me explica o que e relatividade",
-        "o que quer dizer relatividade",
+        "pra que serve o relatividade",
+        "oq e sonhos",
         "o que e sonhos",
-        "significado de sonhos",
-        "o que quer dizer um eclipse",
-        "me explica o que e um eclipse",
-        "o que significa eletricidade",
-        "o que e eletricidade",
-        "me explica o que e energia solar",
-        "pra que serve o energia solar",
+        "significado de um eclipse",
+        "o que e esse tal de um eclipse",
+        "o que quer dizer eletricidade",
+        "explica eletricidade pra mim",
+        "o que e esse tal de energia solar",
+        "o que e energia solar",
         "oq e uma celula",
-        "o que e uma celula",
-        "significado de o big bang",
-        "o que e esse tal de o big bang",
+        "significado de uma celula",
+        "oq e o big bang",
+        "o que significa o big bang",
         "me explica a teoria da evolucao",
         "qual o significado dos nomes",
         "o que significa essa palavra em ingles"
@@ -2090,8 +2263,127 @@
       ]
     },
     {
+      "tag": "nao_entendi",
+      "exemplos": [
+        "como assim",
+        "nao entendi",
+        "pode explicar melhor",
+        "explica de novo",
+        "mais detalhes",
+        "pode repetir",
+        "nao compreendi a resposta",
+        "fala mais simples",
+        "explica com outras palavras",
+        "ficou confuso",
+        "nao ficou claro",
+        "pode detalhar",
+        "quero mais detalhes",
+        "pode dar um exemplo",
+        "me explica melhor isso",
+        "nao entendi nada",
+        "desenvolve melhor",
+        "repete por favor",
+        "explica de um jeito mais facil",
+        "nao entendi essa resposta",
+        "ainda nao entendi",
+        "sera que voce pode explicar de outra forma",
+        "como assim isso",
+        "como assim nao entendi",
+        "como assim me explica",
+        "como assim nao compreendi",
+        "pode explicar isso melhor",
+        "explica isso de novo"
+      ],
+      "respostas": [
+        "Desculpa se não ficou claro! Me conta qual parte você não entendeu, ou faça a pergunta de outro jeito, que eu tento explicar melhor.",
+        "Sem problema, vamos de novo! Pode me dizer o que ficou confuso? Se preferir, escreva a sua dúvida com outras palavras.",
+        "Posso explicar de outro jeito, sim! Qual parte ficou difícil? Você também pode perguntar algo mais específico, como 'quanto pago por mês?'."
+      ]
+    },
+    {
+      "tag": "pejotizacao",
+      "exemplos": [
+        "posso prestar servico so para uma empresa sendo mei",
+        "empresa quer me contratar como mei",
+        "a empresa pediu para eu abrir mei",
+        "mei pode ter um unico cliente",
+        "posso trabalhar para uma empresa como mei",
+        "mei pode substituir a carteira assinada",
+        "pj ou clt qual a diferenca no mei",
+        "empresa exige que eu seja mei",
+        "mei pode ter patrao",
+        "mei pode trabalhar com subordinacao",
+        "posso ser contratado como mei",
+        "mei e vinculo empregaticio",
+        "empresa quer que eu emita nota todo mes como mei",
+        "posso ter so um cliente no mei",
+        "mei pode ter horario fixo na empresa",
+        "meu patrao quer que eu vire mei",
+        "trabalhar para uma empresa so sendo mei",
+        "mei no lugar de clt pode",
+        "empresa quer me demitir e me contratar como mei"
+      ],
+      "respostas": [
+        "Pode, sim: o MEI pode prestar serviços para uma ou mais empresas, até para uma só, emitindo as notas fiscais cabíveis.\n\nMas tem um cuidado importante: o MEI não pode ser usado para substituir um emprego com carteira assinada. Se a relação com a empresa tiver características de emprego, ou seja, você segue ordens e horários de um chefe (subordinação), só você pode fazer o trabalho (pessoalidade) e ele é contínuo (habitualidade), isso pode ser tratado como vínculo trabalhista, e não como prestação de serviço de MEI."
+      ]
+    },
+    {
+      "tag": "venda_online",
+      "exemplos": [
+        "mei pode vender pela internet",
+        "mei pode vender no instagram",
+        "mei pode ter loja virtual",
+        "mei pode vender online",
+        "posso vender no mercado livre sendo mei",
+        "mei pode vender por whatsapp",
+        "mei pode trabalhar de forma online",
+        "mei pode vender por catalogo",
+        "mei pode trabalhar porta a porta",
+        "mei pode vender na feira",
+        "mei pode ser ambulante",
+        "posso trabalhar em casa pela internet",
+        "mei pode vender pelo telefone",
+        "qual a forma de atuacao do mei",
+        "mei pode ter maquina de venda automatica",
+        "mei pode vender em site proprio",
+        "mei pode fazer vendas por aplicativo",
+        "posso vender produtos pela internet como mei",
+        "mei pode atender no endereco do cliente"
+      ],
+      "respostas": [
+        "Pode, sim! Na hora de se formalizar você informa a forma de atuação do negócio, e o MEI pode atuar de várias maneiras:\n- em estabelecimento fixo;\n- pela internet;\n- em local fixo fora de loja (quiosque, barraca);\n- por correio (venda por catálogo, por exemplo);\n- porta a porta ou como ambulante;\n- por telefone (televendas);\n- em máquinas automáticas;\n- no estabelecimento do cliente.\n\nO que realmente importa é que a atividade que você exerce esteja na lista de ocupações permitidas ao MEI."
+      ]
+    },
+    {
+      "tag": "cnpj_cancelado",
+      "exemplos": [
+        "meu mei foi cancelado",
+        "meu cnpj mei foi cancelado e agora",
+        "meu mei esta inapto",
+        "meu cnpj esta suspenso",
+        "meu mei foi bloqueado",
+        "minha situacao cadastral do cnpj esta baixada",
+        "meu mei foi desenquadrado sem eu pedir",
+        "como saber a situacao do meu cnpj mei",
+        "como consultar se meu mei esta regular",
+        "perdi o mei por falta de pagamento",
+        "cancelaram meu mei",
+        "como reativar meu mei",
+        "meu cnpj mei foi cancelado de oficio",
+        "posso reativar o mei cancelado",
+        "meu mei esta irregular",
+        "porque meu mei foi cancelado",
+        "meu cnpj foi cancelado por falta de pagamento",
+        "o que fazer quando o mei e cancelado"
+      ],
+      "respostas": [
+        "Que situação chata, mas vamos por partes. Para ver como está o seu CNPJ, use a consulta de CNPJ da Receita Federal (ou 'Consultar CNPJ', no portal Redesim).\n\nAlguns motivos pelos quais um MEI é cancelado ou perde o enquadramento:\n- passar 12 meses seguidos sem pagar o DAS e sem entregar a declaração anual (DASN-SIMEI);\n- ultrapassar o limite de faturamento;\n- exercer atividade que não é permitida ao MEI;\n- ter mais de um empregado registrado;\n- não cumprir obrigações fiscais e tributárias.\n\nAs dívidas continuam existindo mesmo com o CNPJ cancelado, e dá para parcelá-las. Para entender o motivo no seu caso e saber como regularizar, procure a Receita Federal (telefone 146 ou Fale Conosco do site)."
+      ]
+    },
+    {
       "tag": "glossario",
       "exemplos": [
+        "o que significa essa sigla",
         "me explica um termo do mei",
         "glossario do mei",
         "o que quer dizer cada sigla do mei",
@@ -2102,17 +2394,21 @@
         "me explica o que e das",
         "o que significa das",
         "pra que serve o das",
+        "o que e das",
         "oq e pgmei",
         "o que e esse tal de pgmei",
         "o que e o pgmei do mei",
         "me explica o que e pgmei",
         "explica cnpj pra mim",
+        "o que e cnpj",
         "o que e esse tal de cnpj",
         "o que quer dizer cnpj",
         "o que e inss",
+        "oq e inss",
         "pra que serve o inss",
         "explica inss pra mim",
         "oq e icms",
+        "o que quer dizer icms",
         "o que e o icms do mei",
         "o que e esse tal de icms",
         "pra que serve o iss",
@@ -2126,7 +2422,9 @@
         "explica gov.br pra mim",
         "o que e o gov.br do mei",
         "pra que serve o gov.br",
+        "o que e gov.br",
         "o que quer dizer fgts",
+        "o que e fgts",
         "o que e esse tal de fgts",
         "o que significa fgts",
         "significado de simples nacional",
@@ -2146,6 +2444,7 @@
         "o que e esse tal de qualidade de segurado",
         "oq significa qualidade de segurado",
         "explica remissao pra mim",
+        "o que e remissao",
         "o que e o remissao do mei",
         "o que quer dizer remissao",
         "o que e divida ativa no mei",
@@ -2164,7 +2463,34 @@
         "o que e o das no mei",
         "me explica a sigla das",
         "oq quer dizer das",
-        "o que e essa sigla das"
+        "o que e essa sigla das",
+        "das",
+        "pgmei",
+        "cnpj",
+        "inss",
+        "icms",
+        "iss",
+        "esocial",
+        "fgts",
+        "simei",
+        "carencia",
+        "pgfn",
+        "sigla das",
+        "sigla pgmei",
+        "sigla icms",
+        "siglas do mei",
+        "qual a diferenca entre das e dasn",
+        "das e dasn sao a mesma coisa",
+        "diferenca entre das e dasn",
+        "icms ou iss qual a diferenca",
+        "o que diferencia icms de iss",
+        "icms e iss sao a mesma coisa",
+        "diferenca de icms para iss",
+        "qual o salario minimo",
+        "salario minimo 2026",
+        "quanto e o salario minimo",
+        "valor do salario minimo em 2026",
+        "o que e salario minimo no mei"
       ],
       "exige_todos_termos": true,
       "template_resposta": "{valor}",
@@ -2186,9 +2512,12 @@
         "carencia": "Carência é o número mínimo de contribuições mensais que a pessoa precisa ter pago para ter direito a certos benefícios do INSS. Cada benefício tem a sua: por exemplo, 12 contribuições para o auxílio-doença. Não há carência para a pensão por morte.",
         "qualidade segurado": "Qualidade de segurado é a condição de estar protegido pelo INSS. O MEI mantém essa proteção enquanto paga o DAS em dia e, depois que para de pagar, continua protegido por um tempo (em regra, até 12 meses depois da última contribuição).",
         "remissao": "Remissão é o perdão de uma dívida. A Lei Complementar 238/2026 prevê a remissão das dívidas do MEI com a União criadas até 13 de outubro de 2026.",
-        "divida ativa": "Dívida ativa é a dívida que não foi paga e foi registrada pelo governo para cobrança. Quem cobra as dívidas da União é a PGFN (Procuradoria-Geral da Fazenda Nacional), e é nela que o MEI negocia ou parcela quando a dívida chega nessa fase.",
-        "pgfn": "Dívida ativa é a dívida que não foi paga e foi registrada pelo governo para cobrança. Quem cobra as dívidas da União é a PGFN (Procuradoria-Geral da Fazenda Nacional), e é nela que o MEI negocia ou parcela quando a dívida chega nessa fase.",
-        "receita bruta": "Receita bruta é tudo o que a empresa recebeu com vendas e serviços, sem descontar as despesas. O limite do MEI e o relatório mensal usam a receita bruta, e não o lucro."
+        "divida ativa": "Dívida ativa é a dívida que não foi paga e foi registrada pelo governo para cobrança. Quem cobra as dívidas da União é a PGFN (Procuradoria-Geral da Fazenda Nacional), e é nela que o MEI negocia ou parcela quando a dívida chega nessa fase. Depois disso, a parte do INSS é paga numa guia própria da PGFN (o DAS DAU), e o ISS e o ICMS são pagos ao município ou ao estado.",
+        "pgfn": "Dívida ativa é a dívida que não foi paga e foi registrada pelo governo para cobrança. Quem cobra as dívidas da União é a PGFN (Procuradoria-Geral da Fazenda Nacional), e é nela que o MEI negocia ou parcela quando a dívida chega nessa fase. Depois disso, a parte do INSS é paga numa guia própria da PGFN (o DAS DAU), e o ISS e o ICMS são pagos ao município ou ao estado.",
+        "receita bruta": "Receita bruta é tudo o que a empresa recebeu com vendas e serviços, sem descontar as despesas. O limite do MEI e o relatório mensal usam a receita bruta, e não o lucro.",
+        "salario minimo": "O salário mínimo de 2026 é de R$ 1.621. Ele importa para o MEI porque o INSS do DAS é calculado em cima dele: 5% do salário mínimo para o MEI comum (R$ 81,05 em 2026) e 12% para o MEI caminhoneiro (R$ 194,52). Por isso o DAS sobe sempre que o salário mínimo sobe. O empregado do MEI também recebe, no mínimo, um salário mínimo ou o piso da categoria.",
+        "icms iss": "ICMS é o imposto dos estados sobre a venda de mercadorias, e ISS é o imposto das cidades sobre serviços. No DAS do MEI, quem trabalha com comércio ou indústria paga R$ 1,00 de ICMS por mês, e quem presta serviços paga R$ 5,00 de ISS. Quem faz as duas coisas paga os dois.",
+        "das dasn": "O DAS é a guia que o MEI paga todo mês (os impostos de valor fixo). Já a DASN-SIMEI é a declaração que o MEI entrega uma vez por ano, até 31 de maio, informando quanto faturou no ano anterior. São coisas diferentes, e as duas são obrigatórias."
       }
     }
   ]
