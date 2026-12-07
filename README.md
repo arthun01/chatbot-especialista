@@ -130,13 +130,13 @@ O script realiza **Validação Cruzada Estratificada (`StratifiedKFold`)** sobre
 
 Com `--testes`, o script também roda perguntas escritas à parte dos exemplos de treino e informa: acerto de intenção e de conteúdo da resposta (`resposta_contem`) para perguntas **dentro do escopo**, e taxa de recusa correta para perguntas **fora do escopo**.
 
-### Resultados da base MEI (`bases/mei.json`: 44 intenções, 1.810 exemplos)
+### Resultados da base MEI (`bases/mei.json`: 44 intenções, 1.836 exemplos)
 
 Os testes ficam todos em `bases/mei_testes.json` (perguntas e diálogos). O campo `rodada` diz quando cada teste foi escrito: a rodada 1 é de desenvolvimento (usada para ajustar o modelo), as rodadas 2 a 5 foram escritas depois de ajustes anteriores e a rodada 6 é a mais recente. **Nenhuma pergunta de teste é idêntica a um exemplo de treino** (isso é verificado ao montar a base; testes idênticos ao treino não medem generalização e são removidos).
 
 | Medida | Resultado |
 |---|---|
-| Validação cruzada estratificada (5 folds) | 82,8% |
+| Validação cruzada estratificada (5 folds) | 83,2% |
 | **Rodada 6, na primeira execução** (conjunto cego, sem duplicatas com o treino): 70/72 dentro do escopo, 23/24 fora do escopo, 7/8 mensagens de diálogo | 100/104 (96,2%); 101/104 (97,1%) corrigindo um rótulo errado do próprio teste |
 | Rodada 3, na primeira execução (antes do glossário) | 70/74 (94,6%) |
 | Todas as rodadas hoje (regressão) | 675/675, mas as rodadas 1 a 5 e as falhas da 6 já influenciaram o modelo |
