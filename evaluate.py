@@ -25,9 +25,6 @@ from src.engine import ChatbotEngine
 from src.loader import load_base
 from src.preprocessor import normalizar
 
-# Tag usada nas bases para perguntas que o bot deve recusar
-TAG_FORA_DO_ESCOPO = "fora_do_escopo"
-
 
 def parse_arguments() -> argparse.Namespace:
     """Configura e processa os argumentos de linha de comando."""
@@ -111,11 +108,11 @@ def avaliar_testes(
         trecho = teste.get("resposta_contem")
         res = engine.processar(pergunta, usar_contexto=False)
         caiu_no_fallback = res["resposta"] in (engine.fallback, engine.fallback_ambiguo)
-        recusou = res["intencao"] == TAG_FORA_DO_ESCOPO or caiu_no_fallback
+        recusou = res["intencao"] == ChatbotEngine.TAG_FORA_DO_ESCOPO or caiu_no_fallback
 
         contagem = por_rodada.setdefault(teste.get("rodada", "?"), [0, 0])
         contagem[1] += 1
-        if esperada == TAG_FORA_DO_ESCOPO:
+        if esperada == ChatbotEngine.TAG_FORA_DO_ESCOPO:
             total_fora += 1
             if recusou:
                 acertos_fora += 1
