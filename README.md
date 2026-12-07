@@ -20,6 +20,8 @@ chatbot-especialista/
 │   ├── preprocessor.py        # Normalização textual (Unicode NFKD, Regex)
 │   ├── loader.py              # Leitura e validação rigorosa do JSON
 │   └── engine.py              # Motor NLP (TF-IDF, Regressão Logística, Entidades)
+├── tests/
+│   └── test_chatbot.py        # Testes unitários (pré-processador, loader e motor)
 ├── main.py                    # Interface CLI interativa (--base e --debug)
 ├── evaluate.py                # Avaliação de métricas com Validação Cruzada
 ├── requirements.txt           # Apenas scikit-learn
@@ -114,6 +116,11 @@ Ou especificando outra base e, opcionalmente, um conjunto de perguntas de teste 
 python evaluate.py --base bases/f1.json
 python evaluate.py --base bases/mei.json --testes bases/mei_testes.json
 python evaluate.py --base bases/mei.json --testes bases/mei_testes.json --rodada 6   # só uma rodada
+```
+
+Para executar os testes unitários do pré-processador, validador de bases e motor NLP:
+```bash
+python -m unittest discover -s tests -v
 ```
 
 O script realiza **Validação Cruzada Estratificada (`StratifiedKFold`)** sobre todos os exemplos da base e gera:
