@@ -72,7 +72,7 @@ pip install -r requirements.txt
 
 ## 💬 Executando o Chatbot (`main.py`)
 
-### Modo Padrão (Base de Fórmula 1):
+### Modo Padrão (Base MEI-Bot):
 ```bash
 python main.py
 ```
@@ -85,14 +85,13 @@ python main.py --debug
 
 Exemplo de saída no console com `--debug`:
 ```text
-Você: quem foi o campeao de 1988?
-[DEBUG] Norm: 'quem foi o campeao de 1988' | Intent: campeao_ano (93.4%) | Entidade: '1988'
-F1-Bot: Em 1988, o campeão mundial de Fórmula 1 foi Ayrton Senna (McLaren).
+Você: quanto pago de DAS como comercio?
+[DEBUG] Norm: 'quanto pago de das como comercio' | Intent: valor_das (94.2%) | Margem: 91.5% | Entidade: 'comercio'
+MEI-Bot: ...
 ```
 
 ### Usando outra Base de Conhecimento:
 ```bash
-python main.py --base bases/mei.json --debug
 python main.py --base bases/f1.json --debug
 ```
 

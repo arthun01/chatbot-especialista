@@ -21,8 +21,8 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument(
         "--base",
         type=str,
-        default="bases/f1.json",
-        help="Caminho do arquivo JSON da base de conhecimento (padrão: bases/f1.json)",
+        default="bases/mei.json",
+        help="Caminho do arquivo JSON da base de conhecimento (padrão: bases/mei.json)",
     )
     parser.add_argument(
         "--debug",
