@@ -21,8 +21,8 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument(
         "--base",
         type=str,
-        default="bases/f1.json",
-        help="Caminho do arquivo JSON da base de conhecimento (padrão: bases/f1.json)",
+        default="bases/mei.json",
+        help="Caminho do arquivo JSON da base de conhecimento (padrão: bases/mei.json)",
     )
     parser.add_argument(
         "--debug",
@@ -82,13 +82,15 @@ def main() -> None:
             norm_str = resultado["texto_normalizado"]
             intent_str = resultado["intencao"]
             conf_str = f"{resultado['confianca'] * 100:.1f}%"
+            margem_str = f"{resultado.get('margem', 0.0) * 100:.1f}%"
             entidade_str = (
                 f"'{resultado['entidade_encontrada']}'"
                 if resultado["entidade_encontrada"] is not None
                 else "None"
             )
             print(
-                f"[DEBUG] Norm: '{norm_str}' | Intent: {intent_str} ({conf_str}) | Entidade: {entidade_str}"
+                f"[DEBUG] Norm: '{norm_str}' | Intent: {intent_str} ({conf_str}) "
+                f"| Margem: {margem_str} | Entidade: {entidade_str}"
             )
 
         print(f"{nome_bot}: {resultado['resposta']}")
